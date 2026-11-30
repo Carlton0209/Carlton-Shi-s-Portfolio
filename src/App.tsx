@@ -3,7 +3,8 @@ import { lazy, Suspense } from 'react'
 import { DragCursorEffect } from './components/DragCursorEffect'
 import { LuxuryLanding } from './components/LuxuryLanding'
 import { ResumePage } from './pages/Resume'
-import { AigcExhibitionPage, ProductDesignPage, WorksPage } from './pages/Works'
+import { AigcExhibitionPage, WorksPage } from './pages/Works'
+import ProductDesignPage from './pages/ProductDesign'
 import NotFound from './pages/NotFound'
 
 const OffHoursCaseStudy = lazy(() => import('./pages/OffHoursCaseStudy'))

@@ -5,10 +5,6 @@ import { Link } from 'react-router-dom'
 import { withBase } from '../lib/asset'
 import BeforeTheTurn from '../components/BeforeTheTurn'
 import WorkflowShowcase from '../components/WorkflowShowcase'
-import OffHoursProjectCard from '../components/OffHoursProjectCard'
-import DaymarkProjectCard from '../components/DaymarkProjectCard'
-import VeliseProjectCard from '../components/VeliseProjectCard'
-import CgiProductCard from '../components/CgiProductCard'
 
 const backgroundVideoUrl =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4'
@@ -129,27 +125,6 @@ const videoWorks = [
   { src: withBase('videos/Black woman.mp4'), poster: poster('black-woman'), title: 'Mood Fluctuation Test' },
   { src: withBase('videos/春を盗む風_1_prob4.mp4'), poster: poster('music-mv'), title: 'Music MV' },
   { src: withBase('videos/8月3日.mp4'), poster: poster('micro-expressions'), title: 'Micro-expressions' },
-]
-
-const productWorks = [
-  {
-    title: 'LINEAGE',
-    label: 'AI production ledger',
-    src: withBase('images/lineage-homepage.png'),
-    href: 'https://lineage-puce.vercel.app/',
-    description:
-      'A provenance product concept for AI-assisted media delivery. It records prompts, tools, source assets, model usage, output hashes, and operator history so production teams can package transparent delivery records for clients.',
-    features: ['Production history capture', 'Signed delivery manifest', 'Buyer-readable AI usage summary'],
-  },
-  {
-    title: 'RealLife AI',
-    label: 'Cinematic portrait enhancer',
-    src: withBase('images/reallife-ai-preview.jpg'),
-    href: 'https://reallife-ai-eib5.vercel.app/',
-    description:
-      'A face-aware enhancement product for cinematic portraits. The homepage frames a clear before-and-after experience, with emphasis on landmark tracking, natural skin detail, cleaner light, and a direct trial flow.',
-    features: ['Before and after comparison', 'Face landmark aware enhancement', 'Simple trial-focused product flow'],
-  },
 ]
 
 function FadingBackgroundVideo() {
@@ -650,68 +625,5 @@ export function AigcExhibitionPage() {
         </div>
       )}
     </>
-  )
-}
-
-export function ProductDesignPage() {
-  return (
-    <ExhibitionChrome title="Product Design">
-      <section className="flex min-h-dvh items-center justify-center px-5 py-24 lg:snap-start" aria-label="STILL beverage product case study">
-        <div className="w-full min-w-0 max-w-6xl"><CgiProductCard studyId="still" /></div>
-      </section>
-      <section className="flex min-h-dvh items-center justify-center px-5 py-24 lg:snap-start" aria-label="FORM / LIGHT automotive product case study">
-        <div className="w-full min-w-0 max-w-6xl"><CgiProductCard studyId="form-light" /></div>
-      </section>
-      <section className="flex min-h-dvh items-center justify-center px-5 py-24 lg:snap-start" aria-label="VELISE fragrance packaging visualization case study">
-        <div className="w-full min-w-0 max-w-6xl"><VeliseProjectCard /></div>
-      </section>
-      <section className="flex min-h-dvh items-center justify-center px-5 py-24 lg:snap-start" aria-label="OFF HOURS campaign and product design case study">
-        <div className="w-full min-w-0 max-w-6xl"><OffHoursProjectCard /></div>
-      </section>
-      <section className="flex min-h-dvh items-center justify-center px-5 py-24 lg:snap-start" aria-label="DAYMARK email design case study">
-        <div className="w-full min-w-0 max-w-6xl"><DaymarkProjectCard /></div>
-      </section>
-      {productWorks.map(product => (
-        <section key={product.title} className="flex min-h-dvh items-center justify-center px-5 py-24 lg:snap-start">
-          <article className="grid w-full min-w-0 max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.68fr)] lg:items-center">
-            <a
-              href={product.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${product.title} website`}
-              className="exhibition-glass-frame group order-2 block min-w-0 rounded-[30px] p-3 transition-transform duration-300 hover:-translate-y-1 md:rounded-[38px] md:p-4 lg:order-1"
-            >
-              <img
-                src={product.src}
-                alt={`${product.title} homepage`}
-                className="relative z-10 max-h-[72vh] w-full rounded-[22px] object-contain transition-transform duration-300 group-hover:scale-[1.01] md:rounded-[28px]"
-              />
-              <span
-                className="absolute right-5 top-5 z-20 grid h-10 w-10 place-items-center rounded-full bg-black/70 text-white shadow-lg backdrop-blur transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
-              </span>
-            </a>
-
-            <div className="exhibition-glass-frame order-1 min-w-0 rounded-[30px] p-6 md:rounded-[38px] md:p-8 lg:order-2">
-              <p className="text-xs uppercase tracking-[0.22em] text-white/45">Product Design</p>
-              <h2 className="mt-5 text-4xl font-normal leading-none tracking-tight text-white md:text-5xl">
-                {product.title}
-              </h2>
-              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-white/48">{product.label}</p>
-              <p className="mt-6 text-sm leading-[1.75] text-white/72">{product.description}</p>
-              <div className="mt-7 space-y-3">
-                {product.features.map(feature => (
-                  <div key={feature} className="rounded-full border border-white/12 px-4 py-2 text-sm text-white/72">
-                    {feature}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </article>
-        </section>
-      ))}
-    </ExhibitionChrome>
   )
 }
