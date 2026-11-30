@@ -47,8 +47,8 @@ const galleryImage = (path: string, title: string): GalleryImage => {
 }
 
 const exhibitionSections = [
-  { id: 'aigc-gallery', label: 'AI image gallery' },
   { id: 'videos', label: 'Videos' },
+  { id: 'aigc-gallery', label: 'AI image gallery' },
   { id: 'workflows', label: 'ComfyUI workflows' },
   { id: 'narrative-triptychs', label: 'Narrative Triptychs' },
   { id: 'wes-anderson', label: 'Wes Anderson Style' },
@@ -438,47 +438,6 @@ export function AigcExhibitionPage() {
             </div>
           </nav>
 
-          <section id="aigc-gallery" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="image-gallery-title">
-            <h2 id="image-gallery-title" className="mb-6 text-3xl font-normal tracking-tight md:mb-8 md:text-5xl">AI image gallery</h2>
-            <BeforeTheTurn onExpand={(url, title) => setSelectedImage({ src: url, full: url, title })} />
-
-            <h3 id="selected-experiments-title" className="mb-5 scroll-mt-24 text-xl font-normal tracking-tight md:text-2xl">Selected experiments</h3>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-              {aigcImages.map((image, index) => (
-                <button
-                  key={image.src}
-                  type="button"
-                  onClick={() => setSelectedImage(image)}
-                  className={`exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[32px] md:p-3 ${
-                    index === 0 ? 'md:col-span-2' : ''
-                  }`}
-                  aria-label={`View ${image.title} full size`}
-                >
-                  <div
-                    className={`relative overflow-hidden rounded-[20px] md:rounded-[24px] ${index === 0 ? 'aspect-[21/7]' : 'aspect-video'}`}
-                  >
-                    <img
-                      src={image.src}
-                      alt={image.title}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/5 to-transparent"
-                      aria-hidden="true"
-                    />
-                    <div className="absolute bottom-4 right-4 md:bottom-5 md:right-5">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
-                        <Expand className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </section>
           <section id="videos" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="videos-title">
             <h2 id="videos-title" className="text-balance text-3xl font-normal tracking-tight md:text-5xl">
               Videos
@@ -528,6 +487,48 @@ export function AigcExhibitionPage() {
                     {video.title}
                   </p>
                 </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="aigc-gallery" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="image-gallery-title">
+            <h2 id="image-gallery-title" className="mb-6 text-3xl font-normal tracking-tight md:mb-8 md:text-5xl">AI image gallery</h2>
+            <BeforeTheTurn onExpand={(url, title) => setSelectedImage({ src: url, full: url, title })} />
+
+            <h3 id="selected-experiments-title" className="mb-5 scroll-mt-24 text-xl font-normal tracking-tight md:text-2xl">Selected experiments</h3>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+              {aigcImages.map((image, index) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  onClick={() => setSelectedImage(image)}
+                  className={`exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[32px] md:p-3 ${
+                    index === 0 ? 'md:col-span-2' : ''
+                  }`}
+                  aria-label={`View ${image.title} full size`}
+                >
+                  <div
+                    className={`relative overflow-hidden rounded-[20px] md:rounded-[24px] ${index === 0 ? 'aspect-[21/7]' : 'aspect-video'}`}
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.title}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/5 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <div className="absolute bottom-4 right-4 md:bottom-5 md:right-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+                        <Expand className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
               ))}
             </div>
           </section>
