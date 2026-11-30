@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, PanelsTopLeft, Sparkles, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withBase } from '../lib/asset'
+import BeforeTheTurn from '../components/BeforeTheTurn'
 import WorkflowShowcase from '../components/WorkflowShowcase'
 import OffHoursProjectCard from '../components/OffHoursProjectCard'
 import DaymarkProjectCard from '../components/DaymarkProjectCard'
@@ -44,6 +45,14 @@ const galleryImage = (path: string, title: string): GalleryImage => {
   const base = path.replace(/\.(png|jpg)$/, '')
   return { src: withBase(`${base}-sm.webp`), full: withBase(path.endsWith('.png') ? `${base}.webp` : path), title }
 }
+
+const exhibitionSections = [
+  { id: 'aigc-gallery', label: 'AI image gallery' },
+  { id: 'videos', label: 'Videos' },
+  { id: 'workflows', label: 'ComfyUI workflows' },
+  { id: 'narrative-triptychs', label: 'Narrative Triptychs' },
+  { id: 'wes-anderson', label: 'Wes Anderson Style' },
+]
 
 const narrativeTriptychs: GalleryImage[] = [
   galleryImage('images/aigc/absurd-comedy-triptych.png', 'Absurd Comedy'),
@@ -334,6 +343,7 @@ function ExhibitionChrome({
 
       <Link
         to="/works"
+        aria-label="Back to works"
         className="fixed-safe-top-left liquid-glass fixed z-30 inline-flex min-h-11 items-center rounded-full px-4 text-sm text-white/82 transition-colors hover:text-white active:scale-95"
       >
         <span className="relative z-10 hidden sm:inline">Back to works</span>
@@ -399,19 +409,77 @@ export function AigcExhibitionPage() {
         title="AIGC Works"
         snap={false}
         action={
-          <a
-            href="https://canva.link/05ejtqofermnth7"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="fixed-safe-top-right liquid-glass fixed z-30 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-white/82 transition-colors hover:text-white active:scale-95"
-          >
-            <span className="relative z-10 hidden sm:inline">View more works</span>
-            <ArrowUpRight className="relative z-10 h-4 w-4" strokeWidth={1.7} />
-          </a>
+          <>
+            <a href="#aigc-sections" className="liquid-glass fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-30 inline-flex min-h-11 -translate-x-1/2 items-center rounded-full px-4 text-sm">
+              <span className="relative z-10">Sections</span>
+            </a>
+            <a aria-label="View more works on Canva"
+              href="https://canva.link/05ejtqofermnth7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fixed-safe-top-right liquid-glass fixed z-30 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-white/82 transition-colors hover:text-white active:scale-95"
+            >
+              <span className="relative z-10 hidden sm:inline">View more works</span>
+              <ArrowUpRight className="relative z-10 h-4 w-4" strokeWidth={1.7} />
+            </a>
+          </>
         }
       >
-        <section className="mx-auto w-full max-w-6xl px-5 pb-24 pt-24 md:pt-28" aria-label="AIGC image gallery">
-          <section className="mb-24 md:mb-32" aria-labelledby="videos-title">
+        <section className="mx-auto w-full max-w-6xl px-5 pb-24 pt-24 md:pt-28" aria-label="AIGC Works collections">
+          <nav id="aigc-sections" aria-labelledby="aigc-sections-title" className="mb-14 scroll-mt-24 md:mb-20">
+            <h2 id="aigc-sections-title" className="mb-6 text-4xl font-normal tracking-tight md:text-6xl">AIGC Works</h2>
+            <div className="flex flex-wrap gap-2">
+              {exhibitionSections.map(section => (
+                <a key={section.id} href={`#${section.id}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-black/60 px-4 text-sm text-white/90 hover:border-white hover:bg-black/80">
+                  {section.label}<ChevronDown size={14} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          <section id="aigc-gallery" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="image-gallery-title">
+            <h2 id="image-gallery-title" className="mb-6 text-3xl font-normal tracking-tight md:mb-8 md:text-5xl">AI image gallery</h2>
+            <BeforeTheTurn onExpand={(url, title) => setSelectedImage({ src: url, full: url, title })} />
+
+            <h3 id="selected-experiments-title" className="mb-5 scroll-mt-24 text-xl font-normal tracking-tight md:text-2xl">Selected experiments</h3>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+              {aigcImages.map((image, index) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  onClick={() => setSelectedImage(image)}
+                  className={`exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[32px] md:p-3 ${
+                    index === 0 ? 'md:col-span-2' : ''
+                  }`}
+                  aria-label={`View ${image.title} full size`}
+                >
+                  <div
+                    className={`relative overflow-hidden rounded-[20px] md:rounded-[24px] ${index === 0 ? 'aspect-[21/7]' : 'aspect-video'}`}
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.title}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/5 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <div className="absolute bottom-4 right-4 md:bottom-5 md:right-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+                        <Expand className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+          <section id="videos" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="videos-title">
             <h2 id="videos-title" className="text-balance text-3xl font-normal tracking-tight md:text-5xl">
               Videos
             </h2>
@@ -466,7 +534,7 @@ export function AigcExhibitionPage() {
 
           <WorkflowShowcase />
 
-          <section aria-labelledby="narrative-triptychs-title">
+          <section id="narrative-triptychs" className="scroll-mt-24" aria-labelledby="narrative-triptychs-title">
             <div className="mb-6 md:mb-8">
               <p className="text-xs uppercase tracking-[0.24em] text-white/48">New collection · 27 works</p>
               <h2 id="narrative-triptychs-title" className="mt-3 text-3xl font-normal tracking-tight md:text-5xl">
@@ -495,53 +563,6 @@ export function AigcExhibitionPage() {
                     <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
                       <span className="text-sm leading-tight text-white/90">{image.title}</span>
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
-                        <Expand className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section id="aigc-gallery" className="pt-24 md:pt-32" aria-labelledby="selected-experiments-title">
-            <div className="mb-6 md:mb-8">
-              <p className="text-xs uppercase tracking-[0.24em] text-white/48">Selected experiments · 4096 px SeedVR2 masters</p>
-              <h2
-                id="selected-experiments-title"
-                className="mt-3 text-3xl font-normal tracking-tight md:text-5xl"
-              >
-                AIGC Gallery
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-              {aigcImages.map((image, index) => (
-                <button
-                  key={image.src}
-                  type="button"
-                  onClick={() => setSelectedImage(image)}
-                  className={`exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[32px] md:p-3 ${
-                    index === 0 ? 'md:col-span-2' : ''
-                  }`}
-                  aria-label={`View ${image.title} full size`}
-                >
-                  <div
-                    className={`relative overflow-hidden rounded-[20px] md:rounded-[24px] ${index === 0 ? 'aspect-[21/7]' : 'aspect-video'}`}
-                  >
-                    <img
-                      src={image.src}
-                      alt={image.title}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/5 to-transparent"
-                      aria-hidden="true"
-                    />
-                    <div className="absolute bottom-4 right-4 md:bottom-5 md:right-5">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
                         <Expand className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                       </span>
                     </div>

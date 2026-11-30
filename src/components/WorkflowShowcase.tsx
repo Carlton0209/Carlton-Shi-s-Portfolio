@@ -148,7 +148,7 @@ const workflows: Workflow[] = [
   },
   {
     id: 'seedvr2', short: '4K finishing', category: 'Finishing', title: '4K masters from small sources',
-    summary: 'The finishing pass behind the stills on this page. Every source is reduced to the same 0.25 MP, then rebuilt by SeedVR2 at up to 4096 px.',
+    summary: 'The finishing pass behind the selected experiments in the AI image gallery. Every source is reduced to the same 0.25 MP, then rebuilt by SeedVR2 at up to 4096 px.',
     tools: ['SeedVR2 7B · Q4_K_M GGUF', 'Tiled VAE', 'LAB colour match'],
     steps: [
       'Load a generated still, whatever its original size.',
@@ -169,7 +169,7 @@ const workflows: Workflow[] = [
     },
     graphs: [],
     links: [
-      { href: '#aigc-gallery', label: 'AIGC Gallery · 15 stills' },
+      { href: '#selected-experiments-title', label: 'AI image gallery · 15 SeedVR2 stills' },
       { href: '#wes-anderson', label: 'Wes Anderson collection · 8 stills' },
     ],
     note: 'Graph read from the workflow metadata embedded in the output PNGs. In the comparison, the left side is the master downsampled to the graph’s 0.25 MP working size for reference, not the original source file.',

@@ -222,14 +222,9 @@ export function LuxuryLanding() {
     <main className="min-h-[100dvh] bg-[#0a0a0a] px-4 py-6 font-sans text-white antialiased sm:px-6 sm:py-8 md:px-10 md:py-10 lg:px-12 lg:py-12 xl:px-14">
       <section className="mx-auto flex min-h-full min-w-0 max-w-[1480px] flex-col gap-10 lg:gap-14">
         <header className="grid min-w-0 gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
-          <div className="min-w-0 max-w-4xl">
-            <h1 className="text-balance text-[40px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-[68px]">
-              Hi, I'm Carlton Shi!
-            </h1>
-            <p className="mt-5 max-w-[62ch] text-base leading-[1.6] text-white/65 md:text-[17px]">
-              A film and AI visual creator shaping cinematic shorts, generative media systems, and AI Products. I help ideas move with focus, atmosphere, and intention.
-            </p>
-          </div>
+          <h1 className="min-w-0 text-balance text-[40px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-[68px]">
+            Carlton Shi's Portfolio
+          </h1>
 
           <ContactButton />
         </header>
