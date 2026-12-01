@@ -130,10 +130,10 @@ function BackgroundCard() {
         <div className="mt-auto max-w-md">
           <p className="mb-4 text-sm text-white/70">Selected work</p>
           <h2 className="text-balance text-4xl font-normal leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl">
-            Film, AI visuals, and product systems.
+            AI products, film, and generative visuals.
           </h2>
           <p className="mt-4 max-w-sm text-[15px] leading-[1.6] text-white/68">
-            Enter the full collection of moving image, generative, and interface work.
+            Enter the full collection of AI product, moving image, and generative work.
           </p>
           <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white">
             Explore selected work

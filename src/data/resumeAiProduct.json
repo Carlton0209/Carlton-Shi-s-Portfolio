@@ -1,0 +1,132 @@
+{
+  "name": "Jingchuan (Carlton) Shi",
+  "headline": "AI Product Designer · Design Engineering & Conversational Interfaces",
+  "location": "Syracuse, NY",
+  "relocation": "Open to relocation: Anywhere",
+  "phone": "315-395-2313",
+  "email": "jshi77@syr.edu",
+  "linkedIn": "https://www.linkedin.com/in/carltonshi0209",
+  "portfolio": "https://carlton0209.github.io/Carlton-Shi-s-Portfolio/",
+  "pdf": "resume/Carlton_Shi_Resume_AI_Product.pdf",
+  "summary": "Designer who builds: prototypes AI-native interfaces in working code with Claude Code, and ships agent skills teams use daily (one became an agency team's default starting point). Recent work: a game won by negotiating with an LLM inside a closed, validated action space, and a provenance product that shows buyers how AI was used. Background in film, VFX and web design.",
+  "skills": [
+    {
+      "label": "AI Product & Interaction",
+      "value": "Conversational interfaces, agent action spaces and guardrails, structured-output schemas, prompt architecture, agent skills, multi-model prompts, human review flows, offline fallbacks"
+    },
+    {
+      "label": "Design Engineering",
+      "value": "Claude Code, React, TypeScript, Next.js, Tailwind, Python, FastAPI, SQL, Supabase, Cloudflare Workers, Docker, Git; Anthropic, OpenAI and OpenRouter APIs, Ollama"
+    },
+    {
+      "label": "Interface & Visual Design",
+      "value": "Figma (components, variants, variables, interactive prototypes), responsive web, motion, multilingual UI, HTML email"
+    },
+    {
+      "label": "Generative Media & 3D",
+      "value": "ComfyUI (custom nodes), LoRA training, Flux, Seedance, MiniMax H3, Unreal Engine, Blender, After Effects"
+    }
+  ],
+  "projectsTitle": "Selected AI Product Work",
+  "projectsFirst": true,
+  "projects": [
+    {
+      "name": "HOTFIX",
+      "label": "Conversational game prototype · in development",
+      "href": "https://github.com/Carlton0209/hotfix",
+      "bullets": [
+        "Designed a game whose only controller is a conversation: the player talks an LLM-played developer, through in-game chat, into building the level one patch at a time against a dev clock.",
+        "Bounded the agent to 8 schema-validated patch operations re-checked against the live world, and split player text from engine state so \"the door is open now\" never reads as fact; a prompt-injection attempt got an in-character refusal and no patch.",
+        "Playable with no model through an offline line bank (English and Chinese); scripted autoplay and fly-through review caught a crash and recurring visual bugs. Built in one week with Claude Code; I set the concept, engine, model and the mid-project re-theme."
+      ]
+    },
+    {
+      "name": "LINEAGE",
+      "label": "AI provenance product (MVP)",
+      "href": "https://lineage-puce.vercel.app/",
+      "bullets": [
+        "Designed and built a production ledger that records prompts, tools, source assets, model usage and output hashes, so each AI-assisted deliverable ships with a buyer-readable AI-usage summary and an Ed25519-signed C2PA-superset manifest.",
+        "FastAPI ledger, Next.js dashboard, browser extension, six-stage verification pipeline and offline Docker Compose deploy; also led market research, five user personas, the brand system and a 14-slide investor deck."
+      ]
+    },
+    {
+      "name": "NHISA website",
+      "label": "Shipped site · Newhouse International Student Association",
+      "href": "https://carlton0209.github.io/NHISA/",
+      "bullets": [
+        "Designed and built the association's site from its brief: a searchable, filterable career-resource library, step-by-step job-search guides, and a photo wall where visitor uploads pass consent, a bot check and officer review before anyone else sees them.",
+        "Ten interface languages from AI-drafted translations, checked by a script for missing keys and broken placeholders and held for native-speaker review; uploads pause gracefully when the backend is unreachable."
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "company": "Flynn Agency",
+      "location": "Pittsford, NY",
+      "role": "AI Technical Artist",
+      "dates": "Jun 2026 – Present",
+      "bullets": [
+        "Designed and built an internal agent skill that turns a one-line creative brief into shot-level video direction (expression, dialogue timing, action, camera motion); it replaced hand-written prompts as the team's default starting point.",
+        "Standardized one prompt structure across Seedance and MiniMax H3 so a brief re-runs on a newer model without a rewrite, letting the team compare models on output quality rather than on who wrote the prompt.",
+        "Designed the team's ComfyUI pipeline end to end (models, prompt templates, generation, QC, delivery) and ran it on 5 live client projects."
+      ]
+    },
+    {
+      "company": "Highland Film Group (The Avenue)",
+      "location": "Los Angeles, CA",
+      "role": "U.S. Domestic Marketing & Distribution",
+      "dates": "Jan 2026 – Mar 2026",
+      "bullets": [
+        "Built an LLM-driven agent for social content creation, adopted by the marketing team as a standing part of their workflow; content throughput rose at least 30%.",
+        "Designed an Airtable asset system for 6 film titles, replacing ad-hoc file handoffs with versioned tracking and shared status across marketing, sales and creative."
+      ]
+    },
+    {
+      "company": "SXSW",
+      "location": "Austin, TX",
+      "role": "Invited Advisor",
+      "dates": "Sep 2025 – Mar 2026",
+      "bullets": [
+        "Built AI tools to screen startup eligibility, raising the number of companies processed by over 80% year over year."
+      ]
+    },
+    {
+      "company": "F.O.U.N.D.",
+      "location": "New York, NY",
+      "role": "Web Design Artist (part-time)",
+      "dates": "Sep 2025 – Jun 2026",
+      "bullets": [
+        "Designed responsive layouts and modular interactive components with JavaScript-driven interactions."
+      ]
+    },
+    {
+      "company": "JOYME",
+      "location": "Beijing, China",
+      "role": "AI Technical Artist",
+      "dates": "Feb 2025 – Jun 2025",
+      "bullets": [
+        "Led research and design teams applying generative AI to previsualization, concept iteration and look development.",
+        "Designed AI-assisted VFX pipelines for face replacement, character enhancement and asset reuse, cutting shot turnaround roughly 20%."
+      ]
+    }
+  ],
+  "earlier": "Video Editor, NetEase (2025): short-form content past 100K likes · Graphic Artist Intern, Studio KAY (2023–24): XR and digital humans",
+  "education": [
+    {
+      "degree": "M.S., Advanced Media Management",
+      "school": "Syracuse University, S.I. Newhouse School of Public Communications",
+      "dates": "2025 – 2026"
+    },
+    {
+      "degree": "B.A., Film Studies",
+      "school": "Zhongnan University of Economics and Law",
+      "dates": ""
+    },
+    {
+      "degree": "B.E., Film & VFX",
+      "school": "Dongseo University",
+      "dates": ""
+    }
+  ],
+  "training": "Advanced Learning Algorithms (DeepLearning.AI, 2025) · Applied ML in Python (U. Michigan, 2026) · AIGC (Newhouse, 2025)"
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, PanelsTopLeft, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, MessagesSquare, PanelsTopLeft, Sparkles, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withBase } from '../lib/asset'
 import BeforeTheTurn from '../components/BeforeTheTurn'
@@ -24,11 +24,50 @@ const works = [
   },
   {
     title: 'Product Design',
-    label: 'Interface / System',
+    label: 'Packaging / Campaign',
     icon: PanelsTopLeft,
     to: '/works/product-design',
   },
 ]
+
+function FeaturedAiProductCard() {
+  return (
+    <Link
+      to="/works/ai-product"
+      className="works-glass-card group mb-4 grid min-w-0 gap-6 rounded-[24px] p-5 md:mb-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:items-stretch md:rounded-[28px] md:p-7"
+    >
+      <div className="relative z-10 flex min-w-0 flex-col justify-between gap-8">
+        <div>
+          <div className="flex items-center justify-between">
+            <span className="rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-[0.2em] text-white/60">
+              Conversational / Agents / Trust
+            </span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 backdrop-blur-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+              <MessagesSquare className="h-5 w-5" strokeWidth={1.5} />
+            </span>
+          </div>
+          <h2 className="mt-6 text-3xl font-normal leading-none tracking-tight text-white md:mt-8 md:text-[40px]">
+            AI Product Design
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-sm leading-[1.6] text-white/72 md:text-[15px]">
+            HOTFIX, LINEAGE and the NHISA website: products where people direct an AI and decide whether to trust it,
+            designed and built in working code.
+          </p>
+        </div>
+        <div className="inline-flex items-center gap-2 text-sm font-medium text-white/82">
+          View work
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} />
+        </div>
+      </div>
+      <img
+        src={withBase('images/ai-product/hotfix-dev-chat.webp')}
+        alt=""
+        decoding="async"
+        className="relative z-10 hidden aspect-video w-full rounded-[18px] object-cover md:block"
+      />
+    </Link>
+  )
+}
 
 type GalleryImage = {
   src: string
@@ -238,8 +277,12 @@ export function WorksPage() {
         <div className="mx-auto mb-8 w-full max-w-6xl md:mb-12">
           <h1 className="text-balance text-4xl font-normal leading-[1.02] tracking-[-0.025em] md:text-6xl">Selected work</h1>
           <p className="mt-4 max-w-2xl text-sm leading-[1.6] text-white/62 md:text-[17px]">
-            Three ways into the practice: generative image and video, cinematic production, and product design.
+            Start with AI product design, then generative image and video, cinematic production, and product design.
           </p>
+        </div>
+
+        <div className="mx-auto w-full min-w-0 max-w-6xl">
+          <FeaturedAiProductCard />
         </div>
 
         <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-4 md:grid-cols-3 md:gap-6">

@@ -2,8 +2,9 @@ import { Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import { DragCursorEffect } from './components/DragCursorEffect'
 import { LuxuryLanding } from './components/LuxuryLanding'
-import { ResumePage } from './pages/Resume'
+import { AiProductResumePage, ResumePage } from './pages/Resume'
 import { AigcExhibitionPage, WorksPage } from './pages/Works'
+import AiProductDesignPage from './pages/AiProductDesign'
 import ProductDesignPage from './pages/ProductDesign'
 import NotFound from './pages/NotFound'
 
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/" element={<LuxuryLanding />} />
         <Route path="/works" element={<WorksPage />} />
         <Route path="/works/aigc" element={<AigcExhibitionPage />} />
+        <Route path="/works/ai-product" element={<AiProductDesignPage />} />
         <Route path="/works/product-design" element={<ProductDesignPage />} />
         <Route
           path="/works/still-beverage"
@@ -46,6 +48,7 @@ export default function App() {
           }
         />
         <Route path="/resume" element={<ResumePage />} />
+        <Route path="/resume/ai-product" element={<AiProductResumePage />} />
         <Route
           path="/works/daymark-email"
           element={
