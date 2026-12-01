@@ -13,6 +13,9 @@ const DaymarkEmailCaseStudy = lazy(() => import('./pages/DaymarkEmailCaseStudy')
 const VeliseCaseStudy = lazy(() => import('./pages/VeliseCaseStudy'))
 const CgiProductCaseStudy = lazy(() => import('./pages/CgiProductCaseStudy'))
 
+const AiVisualDesignPage = lazy(() => import('./pages/AiVisualDesign'))
+const ExhibitionPage = lazy(() => import('./pages/VisualExhibition'))
+
 export default function App() {
   return (
     <>
@@ -23,6 +26,22 @@ export default function App() {
         <Route path="/works/aigc" element={<AigcExhibitionPage />} />
         <Route path="/works/ai-product" element={<AiProductDesignPage />} />
         <Route path="/works/product-design" element={<ProductDesignPage />} />
+        <Route
+          path="/works/ai-visual-design"
+          element={
+            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#f8f7f3] text-[#20201e]" role="status">Loading AI Visual Design…</main>}>
+              <AiVisualDesignPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/works/ai-visual-design/:slug"
+          element={
+            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#f8f7f3] text-[#20201e]" role="status">Loading exhibition…</main>}>
+              <ExhibitionPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/works/still-beverage"
           element={

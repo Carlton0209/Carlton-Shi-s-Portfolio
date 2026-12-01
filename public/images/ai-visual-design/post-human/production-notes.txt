@@ -1,0 +1,25 @@
+Post-Human
+Beyond the Human Form
+
+How much of a face can change before it belongs to someone else? A scan, a shell, a double and a fingerprint each keep a different piece of a person.
+
+Image selection
+Keep the scan points, the lip of the metal shell, the doubled profile and the fingerprint ridges visible. Those edges distinguish the four versions of a body.
+
+Typography and layout
+Cobalt holds the series together. Narrow white capitals sit on the same left edge while the surface changes from points to polished metal.
+
+Motion direction
+A scanning edge travels across each surface. The lettering rises into place as light moves from points to chrome and, finally, to a fading ridge pattern.
+
+Social art direction
+Introduce the face on the first slide, then reveal one material per swipe. The countdown isolates small details before the full fingerprint appears in the artwork spotlight.
+
+Environmental design
+A silver profile marks the foundry from the street. Cobalt carries through the doorway to the digital display, the admission ticket and the visitor guide.
+
+ImageGen production prompts
+
+Create ONE square 1:1 art direction contact sheet, a mathematical 2 by 2 quadrant layout, printed edge-to-edge, precise even halves meeting at x=50% and y=50%, absolutely no frame, no gutters, no dividers, no type, numerals, captions or watermarks. Each quadrant is a complete standalone square composition. A tightly curated artwork plate about constructing a digital body, cobalt blue / polished silver / near-black. Upper left SCAN: an extreme close-up side profile of a neutral human face reconstructed from sparse white laser points and contour lines on dark cobalt. Upper right SHELL: a beautiful hollow reflective chrome ear and cheek shell with a sliced hollow rim floating against intense ultramarine. Lower left DOUBLE: two offset translucent glass human profiles optically reflecting each other, deep blue on white silver. Lower right TRACE: a dissolving fingerprint made of silver particulate ridges, fragments drifting into blue-black at the margin. Tissue, refraction, machine imaging. Every subject centered within its own quarter, each with a different scale and silhouette. Ultra fine high quality in all four quadrants, suitable for later print layout with separate live typography.
+
+A single persuasive photorealistic architectural visualization for a fictional design exhibition, landscape wide 3:2 or 16:9 composition, editorial architecture photograph, eye level, gallery exterior. A converted steel foundry exterior in overcast daylight, a single large cobalt-painted graphic wrapping the wall around the dark visitor entrance, a monumental polished silver wireframe profile of a human face, very large crisp white condensed exact title POST-HUMAN on the wall. A freestanding upright luminous cobalt entry screen near the door. Compose billboard art and the entrance as the same wayfinding system, closely integrated with the building. Materials, daylight, texture, scale and color are highly believable. Slightly oblique camera, architecture fills the image. Editorial portfolio presentation. No mockup frames, no contact sheet, no fake artist credit, no dates, no extraneous words or people in foreground.

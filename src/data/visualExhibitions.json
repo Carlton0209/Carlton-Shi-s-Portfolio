@@ -1,0 +1,190 @@
+[
+  {
+    "slug": "post-human",
+    "title": "Post-Human",
+    "subtitle": "Beyond the Human Form",
+    "alt": "A chrome face in profile dissolves into a white wireframe against cobalt blue.",
+    "concept": "How much of a face can change before it belongs to someone else? A scan, a shell, a double and a fingerprint each keep a different piece of a person.",
+    "system": "Cobalt holds the series together. Narrow white capitals sit on the same left edge while the surface changes from points to polished metal.",
+    "colors": [
+      "#1230b7",
+      "#f2f3f5",
+      "#9eacc8"
+    ],
+    "colorNames": [
+      "Cobalt",
+      "Porcelain",
+      "Alloy"
+    ],
+    "type": "Condensed grotesk",
+    "surface": "Foundry entrance",
+    "venueAlt": "Cobalt outdoor graphics connect a gallery entrance to a luminous street-level display.",
+    "motion": "A scanning edge travels across each surface. The lettering rises into place as light moves from points to chrome and, finally, to a fading ridge pattern.",
+    "crop": "Keep the scan points, the lip of the metal shell, the doubled profile and the fingerprint ridges visible. Those edges distinguish the four versions of a body.",
+    "social": "Introduce the face on the first slide, then reveal one material per swipe. The countdown isolates small details before the full fingerprint appears in the artwork spotlight.",
+    "space": "A silver profile marks the foundry from the street. Cobalt carries through the doorway to the digital display, the admission ticket and the visitor guide.",
+    "units": [
+      [
+        "Scan",
+        "What the scanner keeps",
+        "Points of light follow the brow and cheek. The gaps between them leave the viewer to complete the face."
+      ],
+      [
+        "Shell",
+        "A body as a surface",
+        "An empty metallic cheek catches the room in its reflection. Its rim reveals how little is inside."
+      ],
+      [
+        "Double",
+        "A second likeness",
+        "Two transparent profiles share the same outline until refraction separates their features."
+      ],
+      [
+        "Trace",
+        "What contact leaves",
+        "A fingerprint holds a body’s identity in a pattern small enough to fit on a fingertip."
+      ]
+    ]
+  },
+  {
+    "slug": "signal-noise",
+    "title": "Signal / Noise",
+    "subtitle": "Finding Meaning in the Machine",
+    "alt": "Acid-green scan lines rise into a waveform across a black field.",
+    "concept": "Follow a transmission from its first pulse to the moment a receiver finds it again. Repetition lets the eye recognize a signal even when the image starts to break apart.",
+    "system": "Phosphor green carries the signal across black fields. Bold grotesk lettering and a fixed timing rule give the eye a steady reference as the patterns shift.",
+    "colors": [
+      "#141710",
+      "#c4fc13",
+      "#788469"
+    ],
+    "colorNames": [
+      "Carbon",
+      "Phosphor",
+      "Static"
+    ],
+    "type": "Bold grotesk",
+    "surface": "Transmission hall",
+    "venueAlt": "A dark industrial gallery carries a lime outdoor waveform and an illuminated entrance display.",
+    "motion": "A timing line sweeps across the frame. Offset bands interrupt the picture in the middle chapters, then close into a synchronized pulse.",
+    "crop": "Hold one clear cycle in Carrier and the crossing point in Interference. Leave a patch of silence beside Drift so a missing signal reads at phone size.",
+    "social": "The carousel reads like tuning a receiver. Short countdown stories isolate one pulse, and the final square post holds the locked signal in the centre.",
+    "space": "A waveform runs along the street-facing wall toward the entrance. High-contrast lettering carries the signal onto the screen, ticket and pocket guide.",
+    "units": [
+      [
+        "Carrier",
+        "A pulse to follow",
+        "Repeated green lines establish a frequency. One clean cycle gives the eye a pattern to remember."
+      ],
+      [
+        "Interference",
+        "Two frequencies meet",
+        "Overlapping gratings create a third pattern at the point where the original signals cross."
+      ],
+      [
+        "Drift",
+        "A clock falls out of step",
+        "Horizontal bands slip out of alignment. The blank intervals reveal where the transmission drops."
+      ],
+      [
+        "Lock",
+        "The receiver settles",
+        "Concentric pulses share a centre again. Their spacing makes the recovered timing visible."
+      ]
+    ]
+  },
+  {
+    "slug": "unreal-nature",
+    "title": "Unreal Nature",
+    "subtitle": "A World That Never Existed",
+    "alt": "An imaginary flower combines translucent pink petals, lilac gills and orange frills.",
+    "concept": "A field guide to a plant that exists only in images. Four specimens give the imagined species a life cycle, from its first root to the seeds that carry it elsewhere.",
+    "system": "An ivory field and a high-contrast serif borrow from botanical plates. Coral and indigo mark delicate structures while generous margins preserve the sense of scale.",
+    "colors": [
+      "#f5eee2",
+      "#29251f",
+      "#c34d31"
+    ],
+    "colorNames": [
+      "Vellum",
+      "Carbon ink",
+      "Vermilion"
+    ],
+    "type": "Botanical serif",
+    "surface": "Conservatory entrance",
+    "venueAlt": "A large botanical exhibition graphic and a slim digital sign mark a glass conservatory entrance.",
+    "motion": "Slow magnification and a moving aperture follow the specimen from seed to bloom. The chapter names settle like captions on a botanical plate.",
+    "crop": "Follow the single root, the wing-like petal, the shared stem and the scattering seeds. Leave enough ivory around each detail to preserve its silhouette.",
+    "social": "The carousel follows the life cycle in order. The stories crop down to a single structure, while the square field note identifies the final seed stage.",
+    "space": "A pale banner places the imaginary orchid at architectural scale. The same specimen names appear on the conservatory screen, ticket and field guide.",
+    "units": [
+      [
+        "Germination",
+        "The first root",
+        "A translucent seed splits around a coloured filament. One root is enough to suggest the organism it might become."
+      ],
+      [
+        "Mimicry",
+        "A petal borrows a wing",
+        "A folded petal carries the markings of a moth. Its spots invite the viewer to mistake one species for another."
+      ],
+      [
+        "Symbiosis",
+        "Two lives, one stem",
+        "A curved bloom and a branching lattice share a stem. The spaces between them make both organisms legible."
+      ],
+      [
+        "Dispersal",
+        "Leaving the parent plant",
+        "Winged seeds spread into the empty field. Each one carries a fragment of the colour of the bloom."
+      ]
+    ]
+  },
+  {
+    "slug": "latent-space",
+    "title": "Latent Space",
+    "subtitle": "Between Thought and Form",
+    "alt": "Bright pink, yellow and cobalt squares assemble into a twisting ring.",
+    "concept": "An idea takes shape between human imagination and machine-generated imagery. Four rooms trace that passage, from loose data to a form you can almost hold.",
+    "system": "A white ground, heavy black type and a small block of saturated colour give four very different image worlds a shared identity. The grid stays fixed as each material changes.",
+    "colors": [
+      "#f9f8f4",
+      "#191720",
+      "#ff3585"
+    ],
+    "colorNames": [
+      "Paper",
+      "Black ink",
+      "Hot pink"
+    ],
+    "type": "Heavy grotesk",
+    "surface": "Arts centre courtyard",
+    "venueAlt": "A pixel-wrapped gallery facade and a coloured digital totem mark the entrance to a concrete arts centre.",
+    "motion": "A moving tile reveals each new image. A field of points becomes a reflective membrane, folds into an architectural puzzle and opens into a filament loop.",
+    "crop": "Preserve the vortex centre, the hollow in the chrome form, the stair junction and the opening in the loop. An empty centre links otherwise different images.",
+    "social": "Each swipe introduces a new material. The countdown withholds the full shape, and the square spotlight reveals the open loop of Emergence.",
+    "space": "A pixel ribbon crosses the courtyard wall and points toward the gallery entrance. The same blocks scale down to the screen, admission ticket and guide.",
+    "units": [
+      [
+        "Origin",
+        "A shape in the noise",
+        "Loose particles gather around an opening. The first visible form is the space they leave behind."
+      ],
+      [
+        "Mutation",
+        "A form changes state",
+        "A reflective membrane folds over itself. Metal, glass and coloured light become difficult to separate."
+      ],
+      [
+        "Perception",
+        "Whose eye resolves the image?",
+        "An impossible staircase asks the viewer to reconcile the shape a machine can render with a space a body could enter."
+      ],
+      [
+        "Emergence",
+        "Something takes form",
+        "Coloured filaments resolve into an open loop. Its shape carries a trace of the original vortex."
+      ]
+    ]
+  }
+]
