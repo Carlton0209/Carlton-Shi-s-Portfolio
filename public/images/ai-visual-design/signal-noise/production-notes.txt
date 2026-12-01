@@ -1,0 +1,25 @@
+Signal / Noise
+Finding Meaning in the Machine
+
+Follow a transmission from its first pulse to the moment a receiver finds it again. Repetition lets the eye recognize a signal even when the image starts to break apart.
+
+Image selection
+Hold one clear cycle in Carrier and the crossing point in Interference. Leave a patch of silence beside Drift so a missing signal reads at phone size.
+
+Typography and layout
+Phosphor green carries the signal across black fields. Bold grotesk lettering and a fixed timing rule give the eye a steady reference as the patterns shift.
+
+Motion direction
+A timing line sweeps across the frame. Offset bands interrupt the picture in the middle chapters, then close into a synchronized pulse.
+
+Social art direction
+The carousel reads like tuning a receiver. Short countdown stories isolate one pulse, and the final square post holds the locked signal in the centre.
+
+Environmental design
+A waveform runs along the street-facing wall toward the entrance. High-contrast lettering carries the signal onto the screen, ticket and pocket guide.
+
+ImageGen production prompts
+
+Create ONE square 1:1 art direction contact sheet, a mathematical 2 by 2 quadrant layout, printed edge-to-edge, precise even halves meeting at x=50% and y=50%, absolutely no frame, no gutters, no dividers, no type, numerals, captions or watermarks. Each quadrant is a complete standalone square composition. A curated set of four distinct chartreuse ink-on-black signal studies with fine phosphor grain and the graphic precision of an oscilloscope. Upper left CARRIER: one simple repeating brilliant lime sine wave drawn in parallel thin strands in a quiet black field. Upper right INTERFERENCE: two competing diagonal gratings colliding in a circular dense moiré interference pattern. Lower left DRIFT: a thin horizontal transmission pulled sideways into broken, stepped and displaced bars, dense left / empty right. Lower right LOCK: an almost perfectly aligned vertical stack of glowing concentric circular radar pulses captured in a precise central synchronized pattern. Strongly art-directed black negative space inside each tile, not a dashboard. Ultra fine high quality in all four quadrants, suitable for later print layout with separate live typography.
+
+A single persuasive photorealistic architectural visualization for a fictional design exhibition, landscape wide 3:2 or 16:9 composition, editorial architecture photograph, eye level, gallery exterior. A blackened industrial arts centre at blue hour, street-facing acid-lime screenprinted hoarding with black oscillographic waveforms and the huge correct bold title SIGNAL / NOISE. The lime lines lead to an open lit gallery door. One tall slim green digital totem beside that door. Pavement reflections, a subtle bicycle, understated. Compose billboard art and the entrance as the same wayfinding system, closely integrated with the building. Materials, daylight, texture, scale and color are highly believable. Slightly oblique camera, architecture fills the image. Editorial portfolio presentation. No mockup frames, no contact sheet, no fake artist credit, no dates, no extraneous words or people in foreground.

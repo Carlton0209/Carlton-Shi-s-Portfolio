@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, PanelsTopLeft, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, Palette, PanelsTopLeft, Sparkles, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withBase } from '../lib/asset'
 import BeforeTheTurn from '../components/BeforeTheTurn'
@@ -27,6 +27,12 @@ const works = [
     label: 'Interface / System',
     icon: PanelsTopLeft,
     to: '/works/product-design',
+  },
+  {
+    title: 'AI Visual Design',
+    label: 'Art Direction',
+    icon: Palette,
+    to: '/works/ai-visual-design',
   },
 ]
 
@@ -238,11 +244,11 @@ export function WorksPage() {
         <div className="mx-auto mb-8 w-full max-w-6xl md:mb-12">
           <h1 className="text-balance text-4xl font-normal leading-[1.02] tracking-[-0.025em] md:text-6xl">Selected work</h1>
           <p className="mt-4 max-w-2xl text-sm leading-[1.6] text-white/62 md:text-[17px]">
-            Three ways into the practice: generative image and video, cinematic production, and product design.
+            Explore generative images and video, film and 3D, product design, and AI art direction.
           </p>
         </div>
 
-        <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-4 md:grid-cols-3 md:gap-6">
+        <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {works.map(work => {
             const Icon = work.icon
             const cardContent = (
@@ -252,7 +258,7 @@ export function WorksPage() {
                     <span className="rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-[0.2em] text-white/60">
                       {work.label}
                     </span>
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 backdrop-blur-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white/80 backdrop-blur-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                       <Icon className="h-5 w-5" strokeWidth={1.5} />
                     </span>
                   </div>
@@ -270,7 +276,7 @@ export function WorksPage() {
             )
 
             const className =
-              'works-glass-card group block min-h-[220px] min-w-0 rounded-[24px] p-5 md:min-h-[360px] md:rounded-[28px] md:p-7'
+              'works-glass-card group block min-h-[220px] min-w-0 rounded-[24px] p-5 md:rounded-[28px] md:p-6 xl:min-h-[320px]'
 
             return work.href ? (
               <a

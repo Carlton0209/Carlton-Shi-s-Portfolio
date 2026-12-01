@@ -1,0 +1,25 @@
+Unreal Nature
+A World That Never Existed
+
+A field guide to a plant that exists only in images. Four specimens give the imagined species a life cycle, from its first root to the seeds that carry it elsewhere.
+
+Image selection
+Follow the single root, the wing-like petal, the shared stem and the scattering seeds. Leave enough ivory around each detail to preserve its silhouette.
+
+Typography and layout
+An ivory field and a high-contrast serif borrow from botanical plates. Coral and indigo mark delicate structures while generous margins preserve the sense of scale.
+
+Motion direction
+Slow magnification and a moving aperture follow the specimen from seed to bloom. The chapter names settle like captions on a botanical plate.
+
+Social art direction
+The carousel follows the life cycle in order. The stories crop down to a single structure, while the square field note identifies the final seed stage.
+
+Environmental design
+A pale banner places the imaginary orchid at architectural scale. The same specimen names appear on the conservatory screen, ticket and field guide.
+
+ImageGen production prompts
+
+Create ONE square 1:1 art direction contact sheet, a mathematical 2 by 2 quadrant layout, printed edge-to-edge, precise even halves meeting at x=50% and y=50%, absolutely no frame, no gutters, no dividers, no type, numerals, captions or watermarks. Each quadrant is a complete standalone square composition. A museum plate of four different impossible botanical specimens photographed on clean warm ivory with realistic macro light, blush translucent membranes, orange vermilion tips, subtle indigo accents. Upper left GERMINATION: a tiny split translucent seed pod releasing one curled pink filament and orange root, delicate restrained shape. Upper right MIMICRY: a complex petal uncannily imitating the folded silhouette of an orange moth, speckled blue ocelli. Lower left SYMBIOSIS: two unlike organisms, a bulbous pink orchid and tiny blue coral lattice intertwined around the same pale stem, soft roots. Lower right DISPERSAL: floating orange and blush winged seeds in a radial burst with airy white space. Singular individual suspended botanical studies. Never repeat the same flower. Ultra fine high quality in all four quadrants, suitable for later print layout with separate live typography.
+
+A single persuasive photorealistic architectural visualization for a fictional design exhibition, landscape wide 3:2 or 16:9 composition, editorial architecture photograph, eye level, gallery exterior. A contemporary botanical conservatory on a quiet gravel courtyard, pale stone and brushed aluminium facade, one large cream outdoor exhibition banner featuring a fantastic translucent peach and vermilion orchid and the exact contrasting black serif title UNREAL NATURE. Entrance opens onto pale daylight through glass and a narrow digital plant display nearby. The imaginary botanical show inhabits a credible architectural space. Compose billboard art and the entrance as the same wayfinding system, closely integrated with the building. Materials, daylight, texture, scale and color are highly believable. Slightly oblique camera, architecture fills the image. Editorial portfolio presentation. No mockup frames, no contact sheet, no fake artist credit, no dates, no extraneous words or people in foreground.
