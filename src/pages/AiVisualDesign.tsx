@@ -29,7 +29,7 @@ export default function AiVisualDesignPage() {
             AI Visual Design
           </h1>
           <p className="max-w-sm text-base leading-relaxed text-[#565651]">
-            Four exhibition identities, from the first image to the posters, motion and spaces visitors encounter.
+            Four exhibition identities explored through art prints, publications and gallery spaces.
           </p>
         </header>
 

@@ -19,7 +19,6 @@
     "type": "Condensed grotesk",
     "surface": "Foundry entrance",
     "venueAlt": "Cobalt outdoor graphics connect a gallery entrance to a luminous street-level display.",
-    "motion": "A scanning edge travels across each surface. The lettering rises into place as light moves from points to chrome and, finally, to a fading ridge pattern.",
     "crop": "Keep the scan points, the lip of the metal shell, the doubled profile and the fingerprint ridges visible. Those edges distinguish the four versions of a body.",
     "social": "Introduce the face on the first slide, then reveal one material per swipe. The countdown isolates small details before the full fingerprint appears in the artwork spotlight.",
     "space": "A silver profile marks the foundry from the street. Cobalt carries through the doorway to the digital display, the admission ticket and the visitor guide.",
@@ -44,7 +43,21 @@
         "What contact leaves",
         "A fingerprint holds a body’s identity in a pattern small enough to fit on a fingertip."
       ]
-    ]
+    ],
+    "interior": {
+      "title": "Foundry gallery",
+      "alt": "Cobalt walls and a chrome face shell bring the portrait studies into a former foundry."
+    },
+    "detail": {
+      "title": "The edge of the shell",
+      "alt": "The polished rim of a hollow silver face shell reflects the cobalt beneath it.",
+      "caption": "At the rim, the face reads as a thin sheet of metal. A blue reflection separates its inner and outer surfaces."
+    },
+    "publication": {
+      "title": "The cobalt folio",
+      "alt": "A cobalt exhibition catalogue, folded face study and foil admission ticket.",
+      "caption": "Narrow white type holds the cover together. Inside the fold, fine lines carry the profile onto paper."
+    }
   },
   {
     "slug": "signal-noise",
@@ -66,7 +79,6 @@
     "type": "Bold grotesk",
     "surface": "Transmission hall",
     "venueAlt": "A dark industrial gallery carries a lime outdoor waveform and an illuminated entrance display.",
-    "motion": "A timing line sweeps across the frame. Offset bands interrupt the picture in the middle chapters, then close into a synchronized pulse.",
     "crop": "Hold one clear cycle in Carrier and the crossing point in Interference. Leave a patch of silence beside Drift so a missing signal reads at phone size.",
     "social": "The carousel reads like tuning a receiver. Short countdown stories isolate one pulse, and the final square post holds the locked signal in the centre.",
     "space": "A waveform runs along the street-facing wall toward the entrance. High-contrast lettering carries the signal onto the screen, ticket and pocket guide.",
@@ -91,7 +103,21 @@
         "The receiver settles",
         "Concentric pulses share a centre again. Their spacing makes the recovered timing visible."
       ]
-    ]
+    ],
+    "interior": {
+      "title": "The listening room",
+      "alt": "A chartreuse waveform runs through a dark exhibition hall and meets a second field of lines."
+    },
+    "detail": {
+      "title": "Where the lines cross",
+      "alt": "Two green printed gratings overlap on black paper to form a moiré wave.",
+      "caption": "Two regular grids make an irregular band where they overlap. Up close, the edge of the ink is visible."
+    },
+    "publication": {
+      "title": "A waveform in the fold",
+      "alt": "A black and chartreuse exhibition folio with a waveform foldout and admission slip.",
+      "caption": "The waveform crosses the paper fold. Its length determines how far the reader has to open the sheet."
+    }
   },
   {
     "slug": "unreal-nature",
@@ -113,7 +139,6 @@
     "type": "Botanical serif",
     "surface": "Conservatory entrance",
     "venueAlt": "A large botanical exhibition graphic and a slim digital sign mark a glass conservatory entrance.",
-    "motion": "Slow magnification and a moving aperture follow the specimen from seed to bloom. The chapter names settle like captions on a botanical plate.",
     "crop": "Follow the single root, the wing-like petal, the shared stem and the scattering seeds. Leave enough ivory around each detail to preserve its silhouette.",
     "social": "The carousel follows the life cycle in order. The stories crop down to a single structure, while the square field note identifies the final seed stage.",
     "space": "A pale banner places the imaginary orchid at architectural scale. The same specimen names appear on the conservatory screen, ticket and field guide.",
@@ -138,7 +163,21 @@
         "Leaving the parent plant",
         "Winged seeds spread into the empty field. Each one carries a fragment of the colour of the bloom."
       ]
-    ]
+    ],
+    "interior": {
+      "title": "The specimen gallery",
+      "alt": "Botanical studies and a specimen vitrine sit in a pale conservatory gallery."
+    },
+    "detail": {
+      "title": "Inside the petal",
+      "alt": "A coral petal edge curls back over translucent pink gills and an indigo filament.",
+      "caption": "Backlighting picks out a network of veins. The orange rim gives the otherwise transparent petal a visible edge."
+    },
+    "publication": {
+      "title": "Field guide on vellum",
+      "alt": "A botanical field guide on a pale table, with an orange flower plate and tracing-paper overlay.",
+      "caption": "The translucent leaf lets the outline of one specimen sit over the colour plate underneath."
+    }
   },
   {
     "slug": "latent-space",
@@ -160,7 +199,6 @@
     "type": "Heavy grotesk",
     "surface": "Arts centre courtyard",
     "venueAlt": "A pixel-wrapped gallery facade and a coloured digital totem mark the entrance to a concrete arts centre.",
-    "motion": "A moving tile reveals each new image. A field of points becomes a reflective membrane, folds into an architectural puzzle and opens into a filament loop.",
     "crop": "Preserve the vortex centre, the hollow in the chrome form, the stair junction and the opening in the loop. An empty centre links otherwise different images.",
     "social": "Each swipe introduces a new material. The countdown withholds the full shape, and the square spotlight reveals the open loop of Emergence.",
     "space": "A pixel ribbon crosses the courtyard wall and points toward the gallery entrance. The same blocks scale down to the screen, admission ticket and guide.",
@@ -185,6 +223,20 @@
         "Something takes form",
         "Coloured filaments resolve into an open loop. Its shape carries a trace of the original vortex."
       ]
-    ]
+    ],
+    "interior": {
+      "title": "The filament room",
+      "alt": "A magenta and blue fibre loop hangs in a concrete gallery beside a particle study."
+    },
+    "detail": {
+      "title": "Inside the loop",
+      "alt": "Blue and magenta glass fibres cross and turn around a dark opening.",
+      "caption": "Individual threads are visible at the edge. Where they overlap, blue and magenta read as a single violet surface."
+    },
+    "publication": {
+      "title": "A ribbon across the cover",
+      "alt": "A white exhibition catalogue with a bright pixel ribbon and a folded particle study.",
+      "caption": "A ribbon of colour crosses the cover. The smaller folded sheet returns to the black-and-white particles of Origin."
+    }
   }
 ]

@@ -9,9 +9,6 @@ Follow the single root, the wing-like petal, the shared stem and the scattering 
 Typography and layout
 An ivory field and a high-contrast serif borrow from botanical plates. Coral and indigo mark delicate structures while generous margins preserve the sense of scale.
 
-Motion direction
-Slow magnification and a moving aperture follow the specimen from seed to bloom. The chapter names settle like captions on a botanical plate.
-
 Social art direction
 The carousel follows the life cycle in order. The stories crop down to a single structure, while the square field note identifies the final seed stage.
 
@@ -23,3 +20,14 @@ ImageGen production prompts
 Create ONE square 1:1 art direction contact sheet, a mathematical 2 by 2 quadrant layout, printed edge-to-edge, precise even halves meeting at x=50% and y=50%, absolutely no frame, no gutters, no dividers, no type, numerals, captions or watermarks. Each quadrant is a complete standalone square composition. A museum plate of four different impossible botanical specimens photographed on clean warm ivory with realistic macro light, blush translucent membranes, orange vermilion tips, subtle indigo accents. Upper left GERMINATION: a tiny split translucent seed pod releasing one curled pink filament and orange root, delicate restrained shape. Upper right MIMICRY: a complex petal uncannily imitating the folded silhouette of an orange moth, speckled blue ocelli. Lower left SYMBIOSIS: two unlike organisms, a bulbous pink orchid and tiny blue coral lattice intertwined around the same pale stem, soft roots. Lower right DISPERSAL: floating orange and blush winged seeds in a radial burst with airy white space. Singular individual suspended botanical studies. Never repeat the same flower. Ultra fine high quality in all four quadrants, suitable for later print layout with separate live typography.
 
 A single persuasive photorealistic architectural visualization for a fictional design exhibition, landscape wide 3:2 or 16:9 composition, editorial architecture photograph, eye level, gallery exterior. A contemporary botanical conservatory on a quiet gravel courtyard, pale stone and brushed aluminium facade, one large cream outdoor exhibition banner featuring a fantastic translucent peach and vermilion orchid and the exact contrasting black serif title UNREAL NATURE. Entrance opens onto pale daylight through glass and a narrow digital plant display nearby. The imaginary botanical show inhabits a credible architectural space. Compose billboard art and the entrance as the same wayfinding system, closely integrated with the building. Materials, daylight, texture, scale and color are highly believable. Slightly oblique camera, architecture fills the image. Editorial portfolio presentation. No mockup frames, no contact sheet, no fake artist credit, no dates, no extraneous words or people in foreground.
+
+Additional still studies
+
+Interior
+Create a single photoreal interior architectural photograph of a fictional museum exhibition. Landscape, extra wide 16:9 composition. a glass and pale oak exhibition gallery inside a conservatory. An improbable translucent pink orchid with orange and lilac gills is shown as a huge botanical plate on an ivory wall, another delicate specimen arranged under a glass vitrine, filtered winter sunlight, warm limestone. An unobtrusive dark serif sign "UNREAL NATURE". Eye-level oblique view into the room with the art as the dominant subject. Realistic physical dimensions, dappled material detail, credible light and quiet visual hierarchy. Professionally art directed exhibition documentation, no people posing, no collage, no text except the specified sign, no UI or border.
+
+Detail
+Create a single portrait 2:3 editorial material study: an extreme macro botanical study of the thin coral orange rim of a translucent ivory-pink petal folding into mauve gill-like tissue and a single indigo filament. Study of imagined botany on warm ivory, tender transmitted side light, genuine microscopic vein details and shallow depth. One original photographic specimen, refined contrast, not a layout. The material should reach the edges of the print with striking negative space, richly observed surfaces. No typography, marks, logos, text or scenery.
+
+Publication
+A realistic single editorial photograph of a fictional exhibition's physical print identity: an ivory uncoated-paper botanical field guide open on a pale oak desk with translucent tracing-paper overlays, a coral-orange impossible flower plate, pencil-fine Latin-like botanical diagrams without text, an indigo admission slip on top. Elegant black serif cover title "UNREAL NATURE". Wide landscape 3:2 photograph, slightly overhead from an angle, precise oblique binding shadows, beautifully tactile paper grain visible. Designed studio still life, tight confident framing, no floating graphics, no fake production logos, no third-party names, no extraneous captions or numbers, one coherent scene.
