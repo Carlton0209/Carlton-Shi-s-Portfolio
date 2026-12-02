@@ -17,9 +17,12 @@ import {
   Type,
   Wand2,
 } from 'lucide-react'
+import { type RefObject, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { resume } from '../data/resume'
 import { withBase } from '../lib/asset'
+import { CLEAR_ENTRANCE, FINE_POINTER, MOTION_OK, SplitText, gsap, useGSAP } from '../lib/gsap'
+import { ShaderBackdrop } from './ShaderBackdrop'
 
 const backgroundVideo = withBase('videos/background-card.mp4')
 const linkedInUrl = 'https://www.linkedin.com/in/carltonshi0209'
@@ -73,16 +76,18 @@ function ToolMarquee({ icons }: { icons: LucideIcon[] }) {
 
 function ContactButton() {
   return (
-    <nav aria-label="Primary" className="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:justify-end">
-      <Link
-        to="/works"
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0071e3] px-5 text-sm text-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#147ce5] active:scale-95 sm:px-6"
-      >
-        <span className="inline-flex items-center gap-2">
-          Works
-          <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-        </span>
-      </Link>
+    <nav aria-label="Primary" data-hero-nav className="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:justify-end">
+      <span data-magnetic className="inline-flex">
+        <Link
+          to="/works"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0071e3] px-5 text-sm text-white shadow-[0_10px_40px_-12px_rgba(0,113,227,0.75)] transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-[#147ce5] hover:shadow-[0_14px_48px_-10px_rgba(20,124,229,0.9)] active:scale-95 sm:px-6"
+        >
+          <span className="inline-flex items-center gap-2">
+            Works
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+          </span>
+        </Link>
+      </span>
 
       <Link
         to="/resume"
@@ -121,7 +126,9 @@ function BackgroundCard() {
     <Link
       to="/works"
       aria-label="Open Works"
-      className="group relative block min-h-[460px] overflow-hidden rounded-2xl bg-black transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80 sm:min-h-[540px] lg:col-span-8 lg:row-span-2 lg:min-h-0"
+      data-bento
+      data-spotlight
+      className="spotlight-card group relative block min-h-[460px] overflow-hidden rounded-2xl bg-black transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80 sm:min-h-[540px] lg:col-span-8 lg:row-span-2 lg:min-h-0"
     >
       <VideoBackground src={backgroundVideo} />
       <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-black/80 transition-colors duration-300 group-hover:from-black/25 group-hover:to-black/70" />
@@ -147,7 +154,7 @@ function BackgroundCard() {
 
 function CreativeVoiceCard() {
   return (
-    <article className="relative flex min-h-[250px] flex-col overflow-hidden rounded-2xl bg-[#324444] p-6 md:p-8 lg:col-span-4">
+    <article data-bento data-spotlight className="spotlight-card relative flex min-h-[250px] flex-col overflow-hidden rounded-2xl bg-[#324444] p-6 md:p-8 lg:col-span-4">
       <h2 className="text-2xl font-normal leading-[1.1] tracking-[-0.02em] text-white">Creative voice</h2>
       <p className="relative z-10 mt-6 max-w-[34ch] text-sm leading-[1.65] text-white/82">
         Story, atmosphere, and tool fluency sit together here. Every frame, interface, and AI system is shaped to feel clear before it feels technical.
@@ -161,7 +168,7 @@ function CreativeVoiceCard() {
 
 function MetricCard() {
   return (
-    <article className="relative flex min-h-[250px] overflow-hidden rounded-2xl bg-black lg:col-span-4">
+    <article data-bento data-spotlight className="spotlight-card relative flex min-h-[250px] overflow-hidden rounded-2xl bg-black lg:col-span-4">
       <VideoBackground src={metricVideo} />
       <div className="absolute inset-0 bg-black/45" />
       <div className="relative z-10 flex h-full w-full flex-col justify-end p-6 md:p-8">
@@ -175,7 +182,7 @@ function MetricCard() {
 
 function DailySoftwareCard() {
   return (
-    <article className="relative min-h-[300px] overflow-hidden rounded-2xl bg-black lg:col-span-8">
+    <article data-bento data-spotlight className="spotlight-card relative min-h-[300px] overflow-hidden rounded-2xl bg-black lg:col-span-8">
       <VideoBackground src={softwareVideo} />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" />
 
@@ -194,7 +201,7 @@ function DailySoftwareCard() {
 
 function ReachMeCard() {
   return (
-    <article className="relative min-w-0 overflow-hidden rounded-2xl bg-[#324444] p-6 md:p-8 lg:col-span-4">
+    <article data-bento data-spotlight className="spotlight-card relative min-w-0 overflow-hidden rounded-2xl bg-[#324444] p-6 md:p-8 lg:col-span-4">
       <a
         href="mailto:jshi77@syr.edu"
         aria-label="Email Carlton Shi"
@@ -217,12 +224,111 @@ function ReachMeCard() {
   )
 }
 
+/** Entrance choreography and pointer effects for the landing page. */
+function useLandingMotion(rootRef: RefObject<HTMLElement>) {
+  useGSAP(
+    () => {
+      const root = rootRef.current
+      if (!root) return
+      const q = gsap.utils.selector(root)
+      const mm = gsap.matchMedia()
+
+      mm.add(MOTION_OK, () => {
+        const title = q('[data-hero-title]')[0]
+        const cards = q('[data-bento]')
+        const navItems = q('[data-hero-nav] > *')
+        gsap.set([...cards, ...navItems], { transition: 'none' })
+
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+
+        if (title) {
+          // Characters rise out of per-word masks; the split is reverted once they land.
+          const split = SplitText.create(title, { type: 'words,chars', wordsClass: 'hero-word', mask: 'words' })
+          tl.from(split.chars, {
+            yPercent: 118,
+            duration: 1.25,
+            stagger: 0.026,
+            onComplete: () => split.revert(),
+          })
+        }
+
+        tl.from(navItems, { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.06, clearProps: CLEAR_ENTRANCE }, 0.4)
+          .from(
+            cards,
+            {
+              autoAlpha: 0,
+              y: 56,
+              scale: 0.97,
+              transformOrigin: '50% 100%',
+              duration: 1.35,
+              stagger: 0.08,
+              ease: 'power4.out',
+              clearProps: CLEAR_ENTRANCE,
+            },
+            0.55,
+          )
+      })
+
+      mm.add(FINE_POINTER, () => {
+        const cleanups: Array<() => void> = []
+
+        // Warm spotlight that follows the pointer across each card (drawn by .spotlight-card::after).
+        q('[data-spotlight]').forEach(card => {
+          const setX = gsap.quickSetter(card, '--spot-x', 'px')
+          const setY = gsap.quickSetter(card, '--spot-y', 'px')
+          const onMove = (event: PointerEvent) => {
+            const rect = card.getBoundingClientRect()
+            setX(event.clientX - rect.left)
+            setY(event.clientY - rect.top)
+          }
+          card.addEventListener('pointermove', onMove)
+          cleanups.push(() => card.removeEventListener('pointermove', onMove))
+        })
+
+        // Magnetic pull on the primary call to action.
+        q('[data-magnetic]').forEach(el => {
+          const xTo = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'power3.out' })
+          const yTo = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3.out' })
+          const onMove = (event: PointerEvent) => {
+            const rect = el.getBoundingClientRect()
+            xTo((event.clientX - (rect.left + rect.width / 2)) * 0.32)
+            yTo((event.clientY - (rect.top + rect.height / 2)) * 0.4)
+          }
+          const onLeave = () => {
+            xTo(0)
+            yTo(0)
+          }
+          el.addEventListener('pointermove', onMove)
+          el.addEventListener('pointerleave', onLeave)
+          cleanups.push(() => {
+            el.removeEventListener('pointermove', onMove)
+            el.removeEventListener('pointerleave', onLeave)
+          })
+        })
+
+        return () => cleanups.forEach(cleanup => cleanup())
+      })
+    },
+    { scope: rootRef },
+  )
+}
+
 export function LuxuryLanding() {
+  const rootRef = useRef<HTMLElement>(null)
+  useLandingMotion(rootRef)
+
   return (
-    <main className="min-h-[100dvh] bg-[#0a0a0a] px-4 py-6 font-sans text-white antialiased sm:px-6 sm:py-8 md:px-10 md:py-10 lg:px-12 lg:py-12 xl:px-14">
+    <main
+      ref={rootRef}
+      className="relative isolate min-h-[100dvh] bg-[#0a0a0a] px-4 py-6 font-sans text-white antialiased sm:px-6 sm:py-8 md:px-10 md:py-10 lg:px-12 lg:py-12 xl:px-14"
+    >
+      <ShaderBackdrop className="fixed inset-0 -z-10 h-full w-full" />
       <section className="mx-auto flex min-h-full min-w-0 max-w-[1480px] flex-col gap-10 lg:gap-14">
         <header className="grid min-w-0 gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
-          <h1 className="min-w-0 text-balance text-[40px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-[68px]">
+          <h1
+            data-hero-title
+            className="min-w-0 text-[40px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-[68px]"
+          >
             Carlton Shi's Portfolio
           </h1>
 

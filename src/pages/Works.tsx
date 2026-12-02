@@ -1,8 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, Palette, PanelsTopLeft, Sparkles, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withBase } from '../lib/asset'
+import { CLEAR_ENTRANCE, MOTION_OK, SplitText, gsap, useGSAP } from '../lib/gsap'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import BeforeTheTurn from '../components/BeforeTheTurn'
 import WorkflowShowcase from '../components/WorkflowShowcase'
 
@@ -225,9 +227,51 @@ function FadingBackgroundVideo() {
   )
 }
 
+function useWorksHubMotion(rootRef: RefObject<HTMLElement>) {
+  useGSAP(
+    () => {
+      const root = rootRef.current
+      if (!root) return
+      const q = gsap.utils.selector(root)
+      const mm = gsap.matchMedia()
+
+      mm.add(MOTION_OK, () => {
+        const title = q('[data-works-title]')[0]
+        const cards = q('.works-glass-card')
+        gsap.set(cards, { transition: 'none' })
+
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+        if (title) {
+          const split = SplitText.create(title, { type: 'words,chars', wordsClass: 'hero-word', mask: 'words' })
+          tl.from(split.chars, { yPercent: 118, duration: 1.15, stagger: 0.03, onComplete: () => split.revert() })
+        }
+        tl.from(q('[data-works-intro]'), { autoAlpha: 0, y: 16, duration: 1, clearProps: CLEAR_ENTRANCE }, 0.3).from(
+          cards,
+          {
+            autoAlpha: 0,
+            y: 72,
+            rotationX: -14,
+            transformPerspective: 1000,
+            transformOrigin: '50% 0%',
+            duration: 1.4,
+            stagger: 0.09,
+            ease: 'power4.out',
+            clearProps: CLEAR_ENTRANCE,
+          },
+          0.35,
+        )
+      })
+    },
+    { scope: rootRef },
+  )
+}
+
 export function WorksPage() {
+  const rootRef = useRef<HTMLElement>(null)
+  useWorksHubMotion(rootRef)
+
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black text-white">
+    <main ref={rootRef} className="relative min-h-screen overflow-hidden bg-black text-white">
       <FadingBackgroundVideo />
       <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
 
@@ -242,8 +286,8 @@ export function WorksPage() {
 
       <section className="relative z-10 flex min-h-dvh flex-col justify-center px-5 pb-10 pt-24 sm:px-8 md:py-24">
         <div className="mx-auto mb-8 w-full max-w-6xl md:mb-12">
-          <h1 className="text-balance text-4xl font-normal leading-[1.02] tracking-[-0.025em] md:text-6xl">Selected work</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-[1.6] text-white/62 md:text-[17px]">
+          <h1 data-works-title className="text-4xl font-normal leading-[1.02] tracking-[-0.025em] md:text-6xl">Selected work</h1>
+          <p data-works-intro className="mt-4 max-w-2xl text-sm leading-[1.6] text-white/62 md:text-[17px]">
             Explore generative images and video, film and 3D, product design, and AI art direction.
           </p>
         </div>
@@ -316,6 +360,8 @@ function ExhibitionChrome({
   children: ReactNode
 }) {
   const [showScrollHint, setShowScrollHint] = useState(true)
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  useScrollReveal(scrollerRef)
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-black text-white">
@@ -345,6 +391,7 @@ function ExhibitionChrome({
         <ChevronDown className="relative z-10 h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
       </div>
       <div
+        ref={scrollerRef}
         className={`relative z-10 h-dvh overflow-y-auto scroll-smooth ${snap ? 'lg:snap-y lg:snap-mandatory' : ''}`}
         onScroll={event => setShowScrollHint(event.currentTarget.scrollTop < 48)}
       >
@@ -407,7 +454,7 @@ export function AigcExhibitionPage() {
         }
       >
         <section className="mx-auto w-full max-w-6xl px-5 pb-24 pt-24 md:pt-28" aria-label="AIGC Works collections">
-          <nav id="aigc-sections" aria-labelledby="aigc-sections-title" className="mb-14 scroll-mt-24 md:mb-20">
+          <nav id="aigc-sections" data-reveal aria-labelledby="aigc-sections-title" className="mb-14 scroll-mt-24 md:mb-20">
             <h2 id="aigc-sections-title" className="mb-6 text-4xl font-normal tracking-tight md:text-6xl">AIGC Works</h2>
             <div className="flex flex-wrap gap-2">
               {exhibitionSections.map(section => (
@@ -420,13 +467,14 @@ export function AigcExhibitionPage() {
           </nav>
 
           <section id="videos" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="videos-title">
-            <h2 id="videos-title" className="text-balance text-3xl font-normal tracking-tight md:text-5xl">
+            <h2 id="videos-title" data-reveal className="text-balance text-3xl font-normal tracking-tight md:text-5xl">
               Videos
             </h2>
             <div className="mt-6 space-y-5 md:mt-8">
               {featuredVideos.map(video => (
                 <div
                   key={video.src}
+                  data-reveal
                   className="exhibition-glass-frame overflow-hidden rounded-[26px] p-2 md:rounded-[36px] md:p-3"
                 >
                   <video
@@ -451,6 +499,7 @@ export function AigcExhibitionPage() {
               {videoWorks.map(video => (
                 <div
                   key={video.src}
+                  data-reveal
                   className="exhibition-glass-frame overflow-hidden rounded-[26px] p-2 md:rounded-[30px] md:p-3"
                 >
                   <video
@@ -473,10 +522,10 @@ export function AigcExhibitionPage() {
           </section>
 
           <section id="aigc-gallery" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="image-gallery-title">
-            <h2 id="image-gallery-title" className="mb-6 text-3xl font-normal tracking-tight md:mb-8 md:text-5xl">AI image gallery</h2>
+            <h2 id="image-gallery-title" data-reveal className="mb-6 text-3xl font-normal tracking-tight md:mb-8 md:text-5xl">AI image gallery</h2>
             <BeforeTheTurn onExpand={(url, title) => setSelectedImage({ src: url, full: url, title })} />
 
-            <h3 id="selected-experiments-title" className="mb-5 scroll-mt-24 text-xl font-normal tracking-tight md:text-2xl">Selected experiments</h3>
+            <h3 id="selected-experiments-title" data-reveal className="mb-5 scroll-mt-24 text-xl font-normal tracking-tight md:text-2xl">Selected experiments</h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               {aigcImages.map((image, index) => (
@@ -484,6 +533,7 @@ export function AigcExhibitionPage() {
                   key={image.src}
                   type="button"
                   onClick={() => setSelectedImage(image)}
+                  data-reveal
                   className={`exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[32px] md:p-3 ${
                     index === 0 ? 'md:col-span-2' : ''
                   }`}
@@ -517,7 +567,7 @@ export function AigcExhibitionPage() {
           <WorkflowShowcase />
 
           <section id="narrative-triptychs" className="scroll-mt-24" aria-labelledby="narrative-triptychs-title">
-            <div className="mb-6 md:mb-8">
+            <div data-reveal className="mb-6 md:mb-8">
               <p className="text-xs uppercase tracking-[0.24em] text-white/48">New collection · 27 works</p>
               <h2 id="narrative-triptychs-title" className="mt-3 text-3xl font-normal tracking-tight md:text-5xl">
                 Narrative Triptychs
@@ -530,6 +580,7 @@ export function AigcExhibitionPage() {
                   key={image.src}
                   type="button"
                   onClick={() => setSelectedImage(image)}
+                  data-reveal
                   className="exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[30px] md:p-3"
                   aria-label={`View ${image.title} full size`}
                 >
@@ -555,7 +606,7 @@ export function AigcExhibitionPage() {
           </section>
 
           <section id="wes-anderson" className="pt-24 md:pt-32" aria-labelledby="wes-anderson-title">
-            <div className="mb-6 text-center md:mb-8">
+            <div data-reveal className="mb-6 text-center md:mb-8">
               <p className="text-[10px] uppercase tracking-[0.34em] text-[#f7d6c4]/70 md:text-xs">New collection</p>
               <h2
                 id="wes-anderson-title"
@@ -565,7 +616,7 @@ export function AigcExhibitionPage() {
               </h2>
             </div>
 
-            <div className="exhibition-glass-frame mb-5 overflow-hidden rounded-[26px] p-2 md:rounded-[36px] md:p-3">
+            <div data-reveal className="exhibition-glass-frame mb-5 overflow-hidden rounded-[26px] p-2 md:rounded-[36px] md:p-3">
               <video
                 src={wesVideo}
                 poster={wesPoster}
@@ -585,6 +636,7 @@ export function AigcExhibitionPage() {
                   key={media.src}
                   type="button"
                   onClick={() => setSelectedImage(media)}
+                  data-reveal
                   className="exhibition-glass-frame group relative overflow-hidden rounded-[26px] p-2 text-left md:rounded-[36px] md:p-3"
                   aria-label={`View ${media.title} full size`}
                 >

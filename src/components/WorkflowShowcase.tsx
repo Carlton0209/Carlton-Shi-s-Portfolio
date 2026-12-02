@@ -310,7 +310,7 @@ export default function WorkflowShowcase() {
 
   return (
     <section id="workflows" className="mb-24 scroll-mt-24 md:mb-32" aria-labelledby="workflows-title">
-      <div className="mb-10 md:mb-14">
+      <div data-reveal className="mb-10 md:mb-14">
         <p className="text-xs uppercase tracking-[0.24em] text-white/50">Process / Selected local runs</p>
         <h2 id="workflows-title" className="mt-3 text-3xl font-normal tracking-tight md:text-5xl">ComfyUI workflows</h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
@@ -336,7 +336,7 @@ export default function WorkflowShowcase() {
 
       <div className="space-y-14 md:space-y-20">
         {workflows.map((workflow, index) => (
-          <article key={workflow.id} className="border-t border-white/15 pt-6 md:pt-8" aria-labelledby={`workflow-${workflow.id}`}>
+          <article key={workflow.id} data-reveal className="border-t border-white/15 pt-6 md:pt-8" aria-labelledby={`workflow-${workflow.id}`}>
             <div className="mb-5 flex items-baseline gap-4">
               <span className="text-xs tabular-nums text-white/45">0{index + 1}</span>
               <h3 id={`workflow-${workflow.id}`} className="min-w-0 flex-1 scroll-mt-24 text-xl font-normal tracking-tight md:text-2xl">{workflow.title}</h3>
