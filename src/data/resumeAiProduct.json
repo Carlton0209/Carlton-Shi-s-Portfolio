@@ -1,6 +1,6 @@
 {
   "name": "Jingchuan (Carlton) Shi",
-  "headline": "AI Product Designer · Design Engineering & Conversational Interfaces",
+  "headline": "AI Product Designer · Design Engineering & Visual Systems",
   "location": "Syracuse, NY",
   "relocation": "Open to relocation: Anywhere",
   "phone": "315-395-2313",
@@ -8,15 +8,15 @@
   "linkedIn": "https://www.linkedin.com/in/carltonshi0209",
   "portfolio": "https://carlton0209.github.io/Carlton-Shi-s-Portfolio/",
   "pdf": "resume/Carlton_Shi_Resume_AI_Product.pdf",
-  "summary": "Designer who builds: prototypes AI-native interfaces in working code with Claude Code, and ships agent skills teams use daily (one became an agency team's default starting point). Recent work: a game won by negotiating with an LLM inside a closed, validated action space, and a provenance product that shows buyers how AI was used. Background in film, VFX and web design.",
+  "summary": "Designer who builds: prototypes AI-native interfaces in working code with Claude Code, and ships agent skills teams use daily (one became an agency team's default starting point). Recent work: four AI-generated exhibition identities carried across print, motion, social and wayfinding, and a provenance product that shows buyers how AI was used. Background in film, VFX and web design.",
   "skills": [
     {
       "label": "AI Product & Interaction",
-      "value": "Conversational interfaces, agent action spaces and guardrails, structured-output schemas, prompt architecture, agent skills, multi-model prompts, human review flows, offline fallbacks"
+      "value": "Agent skill design, prompt architecture, structured-output schemas, multi-model prompts, human review and moderation flows, rubric-based QC, AI-use disclosure"
     },
     {
       "label": "Design Engineering",
-      "value": "Claude Code, React, TypeScript, Next.js, Tailwind, Python, FastAPI, SQL, Supabase, Cloudflare Workers, Docker, Git; Anthropic, OpenAI and OpenRouter APIs, Ollama"
+      "value": "Claude Code, React, TypeScript, Next.js, Tailwind, Python, FastAPI, SQL, Supabase, Docker, Git; Anthropic, OpenAI and OpenRouter APIs"
     },
     {
       "label": "Interface & Visual Design",
@@ -27,17 +27,16 @@
       "value": "ComfyUI (custom nodes), LoRA training, Flux, Seedance, MiniMax H3, Unreal Engine, Blender, After Effects"
     }
   ],
-  "projectsTitle": "Selected AI Product Work",
+  "projectsTitle": "Selected AI Work",
   "projectsFirst": true,
   "projects": [
     {
-      "name": "HOTFIX",
-      "label": "Conversational game prototype · in development",
-      "href": "https://github.com/Carlton0209/hotfix",
+      "name": "AI Visual Design",
+      "label": "Four exhibition identity systems · self-initiated",
+      "href": "https://carlton0209.github.io/Carlton-Shi-s-Portfolio/works/ai-visual-design",
       "bullets": [
-        "Designed a game whose only controller is a conversation: the player talks an LLM-played developer, through in-game chat, into building the level one patch at a time against a dev clock.",
-        "Bounded the agent to 8 schema-validated patch operations re-checked against the live world, and split player text from engine state so \"the door is open now\" never reads as fact; a prompt-injection attempt got an in-character refusal and no patch.",
-        "Playable with no model through an offline line bank (English and Chinese); scripted autoplay and fly-through review caught a crash and recurring visual bugs. Built in one week with Claude Code; I set the concept, engine, model and the mid-project re-theme."
+        "Directed four exhibition identities from AI-generated source images to posters, an 18-second trailer, a 9:16 reel, social posts, an entrance screen, a ticket and a six-page visitor guide.",
+        "Set each show's system first (one holding colour, a fixed grid and type edge) plus a rule for what a generated image must keep; kept type live so layouts re-set across formats, and published a kit of briefs, prompts, source images and final files."
       ]
     },
     {
@@ -47,6 +46,14 @@
       "bullets": [
         "Designed and built a production ledger that records prompts, tools, source assets, model usage and output hashes, so each AI-assisted deliverable ships with a buyer-readable AI-usage summary and an Ed25519-signed C2PA-superset manifest.",
         "FastAPI ledger, Next.js dashboard, browser extension, six-stage verification pipeline and offline Docker Compose deploy; also led market research, five user personas, the brand system and a 14-slide investor deck."
+      ]
+    },
+    {
+      "name": "lessonforge",
+      "label": "AI lesson-video pipeline with rubric QC",
+      "href": "https://carlton0209.github.io/Carlton-Shi-s-Portfolio/works/aigc",
+      "bullets": [
+        "ComfyUI and Python pipeline that turned a script and shot list into an 88-second, 21-shot lesson; the finished lesson is scored on must and should rubric items, each taking the worse of an automatic check (Whisper, lip sync, black or frozen frames) and a human review."
       ]
     },
     {

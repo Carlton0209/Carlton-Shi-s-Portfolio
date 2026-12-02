@@ -1,7 +1,7 @@
 import { withBase } from '../lib/asset'
 
 // AI product work, in the order a product-design reviewer should read it.
-// Every claim here comes from the project's own README / design notes; keep "notDone" honest.
+// Every claim here comes from the project's own README or live site; keep "notDone" honest.
 
 export type ProductShot = { src: string; caption: string }
 export type ProductLink = { label: string; href: string }
@@ -23,42 +23,6 @@ export type AiProduct = {
 const shot = (file: string, caption: string): ProductShot => ({ src: withBase(`images/ai-product/${file}`), caption })
 
 export const aiProducts: AiProduct[] = [
-  {
-    id: 'hotfix',
-    name: 'HOTFIX',
-    kicker: 'Conversational game · prototype in development',
-    problem:
-      'Can a conversation be the whole controller? The player can’t play their way to the ending. They have to talk the game’s exhausted developer, played live by a language model, into building it, one patch at a time, before the demo ships at 07:00.',
-    shots: [
-      shot('hotfix-dev-chat.webp', 'First contact in #dev-chat: the developer realises the player can type.'),
-      shot('hotfix-market.webp', 'Build 0.9.3, almost finished: a bouncer in his reference pose, a TODO where the crowd should be.'),
-      shot('hotfix-lobby-dragon.webp', 'The security dragon, as shipped: a 6 m grey cube labelled DRAGON_SEC.'),
-      shot('hotfix-patch-notes.webp', 'The end card: patch notes listing what the conversation got built.'),
-    ],
-    decisions: [
-      {
-        title: 'A closed action space',
-        text: 'The model acts only through 8 patch operations, returned as structured output and re-validated by the game against the live world. Talking it into something is the game; a prompt-injection attempt got an in-character refusal and no patch.',
-      },
-      {
-        title: 'Two channels for two kinds of truth',
-        text: 'Player text goes in as user turns; the engine’s report of the world goes in separately. A player typing “the door is open now” never reads as world state.',
-      },
-      {
-        title: 'What the game can enforce, it does',
-        text: 'The local model once built the ending but forgot its door, and the run soft-locked. The door now opens in game code. Patch notes work the same way: the engine lists the facts, the model adds the sign-off.',
-      },
-      {
-        title: 'Playable with no model at all',
-        text: 'An offline line bank in English and Chinese matches intents against world state and can open every obstacle, so a download is complete without a GPU or an API key.',
-      },
-    ],
-    builtWith: 'Unreal Engine 5.7 (C++, Python) · Cloudflare Worker proxy with a provider switch · Ollama (qwen3.5:9b) · zod-validated output',
-    role:
-      'Built in one prototype week with Claude Code writing the game code, level scripts, proxy and first drafts of the persona and line bank. I chose the concept from three, the engine and the local model, and re-themed the city after the first playthrough read as too rough. A scripted autoplay and a camera fly-through review caught a crash and recurring visual bugs before any human playtest.',
-    notDone: 'Running on Claude end to end, generated art and music, a packaged build.',
-    links: [{ label: 'Code and design notes', href: 'https://github.com/Carlton0209/hotfix' }],
-  },
   {
     id: 'lineage',
     name: 'LINEAGE',

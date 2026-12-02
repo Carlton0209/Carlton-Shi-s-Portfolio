@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const data = JSON.parse(readFileSync(join(root, 'src/data/resumeAiProduct.json'), 'utf8'))
-const portfolioPage = `${data.portfolio}works/ai-product`
+const portfolioPage = data.portfolio
 
 const esc = text =>
   String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -65,7 +65,7 @@ li { margin: 0 0 0.8pt; padding-left: 1pt; }
 <body>
 <h1>${esc(data.name)}</h1>
 <div class="tagline">${esc(data.headline)}</div>
-<div class="contact">${esc(data.location)} · open to relocation anywhere<span class="sep">|</span>${esc(data.phone)}<span class="sep">|</span><a href="mailto:${esc(data.email)}">${esc(data.email)}</a><span class="sep">|</span><a href="${esc(data.linkedIn)}">LinkedIn</a><span class="sep">|</span><a href="${esc(portfolioPage)}">Portfolio: AI Product Design</a></div>
+<div class="contact">${esc(data.location)} · open to relocation anywhere<span class="sep">|</span>${esc(data.phone)}<span class="sep">|</span><a href="mailto:${esc(data.email)}">${esc(data.email)}</a><span class="sep">|</span><a href="${esc(data.linkedIn)}">LinkedIn</a><span class="sep">|</span><a href="${esc(portfolioPage)}">Portfolio</a></div>
 
 <h2>Profile</h2>
 <p>${esc(data.summary)}</p>
