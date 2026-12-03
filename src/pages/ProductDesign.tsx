@@ -43,6 +43,10 @@ const projects: Project[] = [
     description: 'A coffee brand’s welcome series, from Figma layouts to HTML emails.',
   },
   {
+    name: 'MatchDesk', category: 'ai', image: withBase('images/ai-product/matchdesk-worklist.webp'), href: 'https://carlton0209.github.io/matchdesk/',
+    description: 'An invoice agent that posts clean matches and hands exceptions to a person with evidence and undo.',
+  },
+  {
     name: 'LINEAGE', category: 'ai', image: withBase('images/lineage-homepage.png'), href: 'https://lineage-puce.vercel.app/',
     description: 'A production ledger for tracking AI assets, prompts and delivery records.',
   },

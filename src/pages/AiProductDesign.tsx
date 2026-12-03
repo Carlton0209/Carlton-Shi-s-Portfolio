@@ -46,7 +46,8 @@ function ProductMedia({ product }: { product: AiProduct }) {
               onClick={() => setActive(index)}
               aria-pressed={index === active}
               aria-label={`Show screenshot ${index + 1}: ${shot.caption}`}
-              className="overflow-hidden rounded-lg border border-white/15 opacity-60 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:opacity-100"
+              // Explicit radius: the theme's --radius is 9999px (pill buttons), which turned thumbnails into ovals.
+              className="overflow-hidden rounded-[10px] border border-white/15 opacity-60 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-white aria-pressed:opacity-100"
             >
               <img src={shot.src} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
             </button>
