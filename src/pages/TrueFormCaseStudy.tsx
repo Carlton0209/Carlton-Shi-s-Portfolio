@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowUpRight, Box, Download, Expand } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '../components/ui/dialog'
@@ -7,6 +7,8 @@ import {
   type PipelineId, type PlateId,
 } from '../data/trueForm'
 import { cgiStudies } from '../data/cgiStudies'
+import LoraStudy from '../components/TrueFormLora'
+import { useRovingKeys } from '../hooks/useRovingKeys'
 import './true-form.css'
 
 const Configurator = lazy(() => import('../components/TrueFormConfigurator'))
@@ -64,28 +66,6 @@ function Section({ id, index, eyebrow, title, intro, children }: { id: string; i
       {children}
     </section>
   )
-}
-
-/** A row of toggle buttons with one Tab stop (the selected button); arrow keys move from the focused one. */
-function useRovingKeys<T extends string>(ids: readonly T[], current: T, set: (id: T) => void) {
-  const refs = useRef<(HTMLButtonElement | null)[]>([])
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return
-    const focused = refs.current.indexOf(event.target as HTMLButtonElement)
-    const i = focused >= 0 ? focused : ids.indexOf(current)
-    const n = ids.length
-    const next = event.key === 'ArrowRight' ? (i + 1) % n : event.key === 'ArrowLeft' ? (i + n - 1) % n : event.key === 'Home' ? 0 : event.key === 'End' ? n - 1 : -1
-    if (next < 0) return
-    event.preventDefault()
-    set(ids[next])
-    // focus() alone would re-center the page; preventScroll plus a 'nearest' scroll moves only as far as needed and
-    // respects the page's scroll-padding, so the button never ends up under the sticky contents bar.
-    const button = refs.current[next]
-    button?.focus({ preventScroll: true })
-    button?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }
-  const tabIndex = (id: T) => (id === current ? 0 : -1)
-  return { refs, onKeyDown, tabIndex }
 }
 
 function FilmPlayer() {
@@ -246,13 +226,13 @@ export default function TrueFormCaseStudy() {
 
         <dl className="tf-meta">
           <div><dt>Discipline</dt><dd>Automotive visualization / look development</dd></div>
-          <div><dt>Tools</dt><dd>Blender 5.2 / Cycles / Python<br />ComfyUI / FLUX.1 Fill<br />three.js</dd></div>
-          <div><dt>Deliverables</dt><dd>13 s film / 4 details / 4 conditions / 6 finishes / pass stack / configurator</dd></div>
+          <div><dt>Tools</dt><dd>Blender 5.2 / Cycles / Python<br />ComfyUI / FLUX.1 Fill and Kontext / LoRA training<br />three.js</dd></div>
+          <div><dt>Deliverables</dt><dd>13 s film / 4 details / 4 conditions / 6 finishes / pass stack / LoRA test / configurator</dd></div>
           <div><dt>Project type</dt><dd>Independent / AI-assisted production</dd></div>
         </dl>
 
         <nav className="tf-toc" aria-label="On this page">
-          {[['film', 'Film'], ['product', 'Product'], ['hybrid', '3D + AI'], ['lookdev', 'Look dev'], ['finishes', 'Finishes'], ['configurator', 'Configurator']].map(([id, label], i) => (
+          {[['film', 'Film'], ['product', 'Product'], ['hybrid', '3D + AI'], ['lora', 'LoRA test'], ['lookdev', 'Look dev'], ['finishes', 'Finishes'], ['configurator', 'Configurator']].map(([id, label], i) => (
             <a key={id} href={`#${id}`}><span>0{i + 1}</span>{label}</a>
           ))}
         </nav>
@@ -300,12 +280,17 @@ export default function TrueFormCaseStudy() {
           </div>
         </Section>
 
-        <Section id="lookdev" index="04" eyebrow="Environment & look development" title="Same car. Same camera. Four conditions."
+        <Section id="lora" index="04" eyebrow="LoRA training + evaluation" title="A LoRA learns the look. The geometry still comes from 3D."
+          intro="The pipeline above keeps the model away from the car. This test lets it draw the car. A FLUX.1 LoRA was trained on 80 Cycles views of the coupe. The model then drew 12 poses the LoRA had never seen, with and without it, and every result was scored against the Blender silhouette.">
+          <LoraStudy Zoomable={Zoomable} />
+        </Section>
+
+        <Section id="lookdev" index="05" eyebrow="Environment & look development" title="Same car. Same camera. Four conditions."
           intro="A procedural dry lakebed and a physical sky model. Only the light, the weather, the ground and the exposure change between frames. It shows how the paint, glass and silhouette behave from dawn to blue hour.">
           <ConditionViewer />
         </Section>
 
-        <Section id="finishes" index="05" eyebrow="Virtual material prototypes" title="Six finishes, one rig."
+        <Section id="finishes" index="06" eyebrow="Virtual material prototypes" title="Six finishes, one rig."
           intro="Four finishes are two-layer shaders: a metallic base with randomly tilted flakes under a smooth clear coat. Glacier White is a solid color under a clear coat, and Satin Graphite has neither flakes nor coat. Holding the camera and lights fixed makes them directly comparable.">
           <ul className="tf-finishes" aria-label="Paint finishes">
             {finishes.map(f => (
@@ -318,19 +303,19 @@ export default function TrueFormCaseStudy() {
           </ul>
         </Section>
 
-        <Section id="configurator" index="06" eyebrow="Real-time configurator" title="Choose it, then turn it."
+        <Section id="configurator" index="07" eyebrow="Real-time configurator" title="Choose it, then turn it."
           intro="The same vehicle in a WebGL viewer, exported as a 1.3 MB Draco glTF with plain physical materials. The interior pedals, steering, door trim, engine, axles and floor mats are left out. The six paints carry their base color, metalness, roughness and coat values from the Blender presets.">
           <ConfiguratorSlot />
         </Section>
 
         <section className="tf-handoff" aria-labelledby="handoff-title">
-          <div><p className="tf-eyebrow">Project handoff</p><h2 id="handoff-title">Open the source.</h2><p className="tf-intro">With the model downloaded from Khronos, the Blender build script reproduces every render and pass. The ComfyUI API graphs, prompts and seeds rebuild each plate, and the composite script runs the pixel check.</p></div>
+          <div><p className="tf-eyebrow">Project handoff</p><h2 id="handoff-title">Open the source.</h2><p className="tf-intro">With the model downloaded from Khronos, the Blender build script reproduces every render and pass. The ComfyUI API graphs, prompts and seeds rebuild each plate, and the composite script runs the pixel check. The LoRA test’s training and evaluation scripts, metrics and ComfyUI graphs are included; its weights are not.</p></div>
           <a className="tf-button" href={tfSource} download><Download size={17} aria-hidden="true" />Download project files</a>
         </section>
 
         <div className="tf-scope">
-          <p><strong>Scope & authorship</strong>Independent study, not a client commission. The vehicle model is a third-party asset; this work covers materials, lighting, cameras, animation, render passes, the AI plate pipeline and the web viewer. The Python build and composite scripts were written with AI assistance. Every car pixel in the stills, film and composites is a Cycles render, and only the location backgrounds are AI-generated. The configurator is a real-time WebGL render, and the review crops show model output (the desert crop is the rejected composite, with the rendered car on top).</p>
-          <p><strong>Not claimed</strong>Original vehicle design or modeling. Unreal Engine execution. Photogrammetry or scanned assets. The source mesh has surface limits, for example around the hood vent, and is not production CAD.</p>
+          <p><strong>Scope & authorship</strong>Independent study, not a client commission. The vehicle model is a third-party asset; this work covers materials, lighting, cameras, animation, render passes, the AI plate pipeline, the LoRA training and evaluation, and the web viewer. The Python build, composite, training and evaluation scripts were written with AI assistance. Every car pixel in the stills, film and composites is a Cycles render, and only the location backgrounds are AI-generated. The LoRA test is the exception: its generated cars are FLUX.1 output, labeled and shown with the Blender silhouette they are scored against. The configurator is a real-time WebGL render, and the review crops show model output (the desert crop is the rejected composite, with the rendered car on top).</p>
+          <p><strong>Not claimed</strong>Original vehicle design or modeling. Unreal Engine execution. Photogrammetry or scanned assets. A production vehicle LoRA: this one was trained on renders of a third-party model, is not distributed, and falls under the FLUX.1 [dev] Non-Commercial License. The source mesh has surface limits, for example around the hood vent, and is not production CAD.</p>
           <p><strong>Model credit</strong>“Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">Original model</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Adapted: textures replaced with procedural shaders, steering emblem removed, windshield lowered 8 mm; the web model also drops the pedals, steering, door trim, floor mats, engine and axles. No affiliation or endorsement implied.</p>
         </div>
       </article>

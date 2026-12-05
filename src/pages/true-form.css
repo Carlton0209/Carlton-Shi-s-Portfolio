@@ -6,7 +6,7 @@
   --tf-muted: #9d9c97;
   --tf-line: #2a2b2f;
   --tf-accent: #ecebe7;
-  --tf-red: #c4382c;
+  --tf-red: #e0584b;
   min-height: 100dvh;
   background: var(--tf-bg);
   color: var(--tf-text);
@@ -103,7 +103,7 @@
 .tf-review figcaption { margin-top: 12px; font-size: 13px; line-height: 1.65; color: var(--tf-muted); }
 .tf-review figcaption strong { display: block; margin-bottom: 3px; font-size: 15px; font-weight: 500; color: var(--tf-text); }
 
-/* 04 conditions */
+/* 05 conditions */
 .tf-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 760px; margin-top: 22px; }
 /* Column flex keeps each thumbnail at the top of its button when another label wraps and the row grows. */
 .tf-thumbs button { display: flex; flex-direction: column; padding: 4px; border-radius: 4px; border: 1px solid transparent; background: var(--tf-panel); text-align: left; transition: border-color 150ms; }
@@ -112,13 +112,13 @@
 .tf-thumbs span { display: block; padding: 9px 4px 5px; font-size: 12px; color: var(--tf-muted); }
 .tf-thumbs button[aria-pressed='true'] span { color: var(--tf-text); }
 
-/* 05 finishes */
+/* 06 finishes */
 .tf-finishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; list-style: none; padding: 0; }
 .tf-finishes p { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 15px; font-weight: 500; }
 .tf-finishes .tf-spec { margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--tf-muted); font-variant-numeric: tabular-nums; }
 .tf-chip { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff40; }
 
-/* 06 configurator */
+/* 07 configurator */
 .tf-config, .tf-config-placeholder { position: relative; border-radius: 4px; overflow: hidden; background: var(--tf-panel); border: 1px solid var(--tf-line); }
 .tf-config { display: grid; grid-template-columns: 1fr 300px; min-height: 560px; }
 .tf-config-canvas { position: relative; min-height: 560px; }
@@ -197,4 +197,139 @@
   .tf-page *, .tf-page *::before, .tf-page *::after { transition: none !important; scroll-behavior: auto !important; }
   /* The page scrolls on <html>, which sits outside .tf-page. */
   html:has(.tf-page) { scroll-behavior: auto; }
+}
+
+/* 04 LoRA test (TrueFormLora.tsx). Kept in one block so it merges cleanly with edits elsewhere in this file. */
+.tf-page { --tf-cyan: #3ee0ff; --tf-series-lora: #3987e5; --tf-series-base: #d95926; }
+
+.tf-lora-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; margin: 0 0 64px; padding: 0; list-style: none; }
+.tf-lora-steps > li { min-width: 0; }
+.tf-lora-steps .tf-zoom { aspect-ratio: 1; }
+.tf-lora-steps .tf-zoom img { height: 100%; object-fit: cover; }
+.tf-lora-steps h3 { margin-top: 6px; font-size: 18px; font-weight: 500; }
+.tf-lora-steps li > p:last-child { margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--tf-muted); }
+.tf-lora-prompt { display: flex; flex-direction: column; aspect-ratio: 1; margin: 0; padding: 18px; overflow: hidden; border-radius: 3px; background: var(--tf-panel); border: 1px solid var(--tf-line); }
+.tf-lora-prompt figcaption { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--tf-muted); }
+.tf-lora-prompt p { flex: 1 1 auto; min-height: 0; overflow: hidden; margin-top: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.7; color: var(--tf-text); -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent); mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent); }
+.tf-lora-prompt mark { padding: 0 3px; border-radius: 2px; background: #3a1714; color: #ffb4a8; }
+
+.tf-lora-viewer { display: grid; gap: 16px; }
+.tf-lora-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.tf-lora-toolbar h3 { font-size: 18px; font-weight: 500; }
+.tf-lora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tf-lora-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--tf-line); background: var(--tf-panel); font-size: 13px; color: var(--tf-muted); transition: color 150ms; }
+.tf-lora-toggle:hover, .tf-lora-toggle[aria-pressed='true'] { color: var(--tf-text); }
+.tf-lora-toggle span { position: relative; width: 30px; height: 18px; border-radius: 999px; background: var(--tf-raise); box-shadow: inset 0 0 0 1px var(--tf-line); transition: background 150ms, box-shadow 150ms; }
+.tf-lora-toggle span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--tf-muted); transition: transform 150ms, background 150ms; }
+.tf-lora-toggle[aria-pressed='true'] span { background: #0a3d47; box-shadow: inset 0 0 0 1px var(--tf-cyan); }
+.tf-lora-toggle[aria-pressed='true'] span::after { transform: translateX(12px); background: var(--tf-cyan); }
+
+.tf-lora-poses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+.tf-lora-poses button { display: flex; flex-direction: column; min-width: 0; padding: 3px; border-radius: 4px; border: 1px solid transparent; background: var(--tf-panel); transition: border-color 150ms; }
+.tf-lora-poses button:hover { border-color: var(--tf-line); }
+.tf-lora-poses button[aria-pressed='true'] { border-color: var(--tf-text); }
+.tf-lora-poses img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.tf-lora-poses span { display: block; padding: 6px 2px 3px; font-size: 11px; color: var(--tf-muted); font-variant-numeric: tabular-nums; text-align: center; }
+.tf-lora-poses button[aria-pressed='true'] span { color: var(--tf-text); }
+
+.tf-lora-note { max-width: 96ch; min-height: calc(3 * 1.7em); font-size: 14px; line-height: 1.7; color: var(--tf-muted); }
+.tf-lora-note strong { font-weight: 500; color: var(--tf-text); }
+.tf-lora-input { display: grid; align-items: center; padding: 14px 16px; border-radius: 4px; background: var(--tf-panel); border: 1px solid var(--tf-line); }
+.tf-lora-input > div { grid-area: 1 / 1; min-width: 0; }
+.tf-lora-input > [data-on='false'] { visibility: hidden; }
+.tf-lora-input-depth { display: flex; align-items: center; gap: 16px; }
+.tf-lora-input-depth > img { flex-shrink: 0; width: 88px; height: 88px; border-radius: 2px; }
+.tf-lora-caption { max-width: 130ch; margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.7; color: var(--tf-text); }
+.tf-lora-caption-note { max-width: 72ch; margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--tf-muted); }
+.tf-lora-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 8px; font-size: 12px; font-weight: 500; color: var(--tf-text); }
+.tf-lora-input .tf-lora-label { margin-bottom: 0; }
+.tf-lora-label span { font-size: 11px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--tf-muted); }
+.tf-lora-label .tf-lora-tag { padding: 1px 7px; border-radius: 999px; border: 1px solid var(--tf-line); letter-spacing: .04em; line-height: 14px; }
+
+.tf-lora-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tf-lora-stage figure { min-width: 0; margin: 0; }
+.tf-lora-frame { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 3px; background: var(--tf-panel); }
+.tf-lora-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tf-lora-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tf-lora-outline path { fill: none; stroke: var(--tf-cyan); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tf-lora-outline .tf-lora-halo { stroke: #0d0e10b3; stroke-width: 5; }
+.tf-lora-score { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13px; color: var(--tf-muted); font-variant-numeric: tabular-nums; }
+.tf-lora-score strong { font-weight: 500; color: var(--tf-text); }
+.tf-lora-axis { max-width: 96ch; font-size: 12px; line-height: 1.65; color: var(--tf-muted); }
+
+.tf-proof strong small { font-size: .5em; letter-spacing: 0; color: var(--tf-muted); }
+.tf-lora-takeaway { max-width: 72ch; margin-top: 28px; font-size: 17px; line-height: 1.75; color: var(--tf-text); }
+
+.tf-lora-chart { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--tf-line); }
+.tf-lora-chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+.tf-lora-chart-head h3 { font-size: 18px; font-weight: 500; }
+.tf-lora-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--tf-muted); }
+.tf-lora-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.tf-lora-legend span { display: inline-block; }
+.tf-lora-key-lora, .tf-lora-key-base { width: 10px; height: 10px; border-radius: 50%; }
+.tf-lora-key-lora { background: var(--tf-series-lora); }
+.tf-lora-key-base { box-shadow: inset 0 0 0 2px var(--tf-series-base); }
+.tf-lora-key-near { width: 3px; height: 14px; border-radius: 1px; background: var(--tf-muted); }
+.tf-lora-key-wrong { width: 16px; height: 0; border-top: 1px dashed var(--tf-muted); }
+.tf-lora-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+.tf-lora-panel { min-width: 0; margin: 0; }
+.tf-lora-panel figcaption { margin-bottom: 8px; font-size: 13px; color: var(--tf-muted); }
+.tf-lora-panel figcaption strong { margin-right: 8px; font-weight: 500; color: var(--tf-text); }
+.tf-lora-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tf-lora-panel text { fill: var(--tf-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tf-lora-grid line { stroke: var(--tf-line); stroke-width: 1; }
+.tf-lora-wrong { stroke: var(--tf-muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.tf-lora-panel .tf-lora-wrong-label { font-size: 10px; }
+.tf-lora-link { stroke: #4a4b50; stroke-width: 2; stroke-linecap: round; }
+.tf-lora-near { stroke: var(--tf-muted); stroke-width: 3; stroke-linecap: round; }
+.tf-lora-dot-lora { fill: var(--tf-series-lora); stroke: var(--tf-bg); stroke-width: 2; }
+.tf-lora-dot-base { fill: var(--tf-bg); stroke: var(--tf-series-base); stroke-width: 2.5; }
+.tf-lora-chart .tf-lora-axis { margin-top: 10px; }
+.tf-lora-table { margin-top: 18px; font-size: 13px; }
+.tf-lora-table summary { display: list-item; width: fit-content; padding-block: 12px; line-height: 20px; cursor: pointer; color: var(--tf-text); }
+.tf-lora-table summary::marker { color: var(--tf-muted); }
+.tf-lora-table summary:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: 4px; }
+.tf-lora-table-scroll { overflow-x: auto; margin-top: 6px; border-radius: 4px; border: 1px solid var(--tf-line); }
+.tf-lora-table-scroll:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: 4px; }
+.tf-lora-table table { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tf-lora-table th, .tf-lora-table td { padding: 9px 12px; border-bottom: 1px solid var(--tf-line); text-align: right; white-space: nowrap; }
+.tf-lora-table tr > :nth-child(-n+2) { text-align: left; }
+.tf-lora-table thead th { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--tf-muted); }
+.tf-lora-table tbody td { color: var(--tf-text); }
+.tf-lora-table tfoot th, .tf-lora-table tfoot td { border-bottom: 0; font-weight: 500; color: var(--tf-text); }
+
+.tf-lora-review { grid-template-columns: 1fr; }
+.tf-lora-review figure { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 16px 28px; margin: 0; }
+.tf-lora-review figure + figure { padding-top: 20px; border-top: 1px solid var(--tf-line); }
+.tf-lora-review-images { display: grid; gap: 8px; }
+.tf-lora-review-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tf-lora-review-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tf-lora-review-images span { display: block; margin-top: 6px; font-size: 12px; color: var(--tf-muted); font-variant-numeric: tabular-nums; }
+.tf-lora-review figcaption { margin-top: 0; }
+
+@media (max-width: 1000px) {
+  .tf-lora-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tf-lora-review figure { grid-template-columns: 1fr; }
+  /* One chart column, so its 11-unit text stays near 11 px on tablets instead of shrinking to 7. */
+  .tf-lora-panels { grid-template-columns: minmax(0, 560px); }
+}
+@media (max-width: 700px) {
+  .tf-lora-steps { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .tf-lora-steps .tf-zoom, .tf-lora-prompt { aspect-ratio: auto; }
+  .tf-lora-steps .tf-zoom img { height: auto; }
+  .tf-lora-prompt p { -webkit-mask-image: none; mask-image: none; }
+  .tf-lora-poses { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* Render full width on top, the two generations side by side under it, labels and scores aligned. */
+  .tf-lora-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .tf-lora-stage figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .tf-lora-stage figure:first-child { grid-column: 1 / -1; margin-bottom: 16px; }
+  .tf-lora-input-depth > img { width: 72px; height: 72px; }
+  .tf-lora-review-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tf-lora-review-3 > :first-child { grid-column: 1 / -1; }
+  .tf-lora-takeaway { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  /* The chart scales down to the phone width, so its text is set larger in SVG units to stay near 11 px. */
+  .tf-lora-panel text { font-size: 15px; }
+  .tf-lora-panel .tf-lora-wrong-label { font-size: 13px; }
 }
