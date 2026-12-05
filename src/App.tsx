@@ -12,6 +12,7 @@ const OffHoursCaseStudy = lazy(() => import('./pages/OffHoursCaseStudy'))
 const DaymarkEmailCaseStudy = lazy(() => import('./pages/DaymarkEmailCaseStudy'))
 const VeliseCaseStudy = lazy(() => import('./pages/VeliseCaseStudy'))
 const CgiProductCaseStudy = lazy(() => import('./pages/CgiProductCaseStudy'))
+const TrueFormCaseStudy = lazy(() => import('./pages/TrueFormCaseStudy'))
 
 const AiVisualDesignPage = lazy(() => import('./pages/AiVisualDesign'))
 const ExhibitionPage = lazy(() => import('./pages/VisualExhibition'))
@@ -55,6 +56,14 @@ export default function App() {
           element={
             <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#eeece6] text-[#242822]" role="status">Loading FORM / LIGHT…</main>}>
               <CgiProductCaseStudy studyId="form-light" />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/works/true-form"
+          element={
+            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#0d0e10] text-[#ecebe7]" role="status">Loading TRUE FORM…</main>}>
+              <TrueFormCaseStudy />
             </Suspense>
           }
         />

@@ -6,3 +6,4 @@ dist/
 .codex-git-objects/
 resume-workspace-*/
 fragrance-workspace-*/
+.impeccable/hook.cache.json

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { cgiAsset, cgiStudies } from '../data/cgiStudies'
+import { tfImage, trueForm, trueFormPath } from '../data/trueForm'
 import { offHoursAsset } from '../data/offHours'
 import { veliseAsset } from '../data/velise'
 import { withBase } from '../lib/asset'
@@ -22,6 +23,10 @@ type Project = {
 }
 
 const projects: Project[] = [
+  {
+    name: trueForm.name, category: 'studio', image: tfImage('hero'), href: trueFormPath,
+    description: trueForm.cardDescription,
+  },
   {
     name: cgiStudies.still.name, category: 'studio', image: cgiAsset('still', 'hero'), href: cgiStudies.still.path,
     description: 'Citrus soda packaging with modeled condensation and studio lighting.',
