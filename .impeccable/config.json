@@ -8,6 +8,12 @@
         "value": "barlow",
         "createdAt": "2026-12-05T05:29:01.840Z",
         "reason": "Claude: Barlow is imported site-wide in src/index.css and already used by cgi-studies.css and visual-exhibition.css case studies; DESIGN.md omits it"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-12-05T23:33:17.984Z",
+        "reason": "Claude: system monospace stack (ui-monospace, SFMono-Regular, Menlo, Consolas) sets the literal model prompts in the TRUE FORM LoRA section (true-form.css .tf-lora-prompt p, .tf-lora-caption); no web font is loaded and DESIGN.md declares no monospace face"
       }
     ]
   }
