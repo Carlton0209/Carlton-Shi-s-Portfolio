@@ -221,7 +221,9 @@ export default function TrueFormConfigurator() {
       if (!userMoved && !flight) refit()
       setStatus('ready')
     }, event => {
-      if (event.total) setProgress(Math.round((event.loaded / event.total) * 100))
+      // GitHub Pages serves the .glb gzipped. event.total is then the compressed Content-Length while event.loaded
+      // counts decompressed bytes, so the raw ratio overshoots (it showed 106%). Cap it at 100.
+      if (event.total) setProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)))
     }, () => {
       draco.dispose()
       if (!disposed) setStatus('error')

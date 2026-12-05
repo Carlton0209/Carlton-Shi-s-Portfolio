@@ -11,13 +11,38 @@ import './true-form.css'
 
 const Configurator = lazy(() => import('../components/TrueFormConfigurator'))
 
+/** The full render scrolls only when it is taller or wider than the dialog. Only then does it get a Tab stop, so
+ *  keyboard users can scroll it, and a label that says so. */
+function FullRender({ src, alt }: { src: string; alt: string }) {
+  const box = useRef<HTMLDivElement | null>(null)
+  const [scrolls, setScrolls] = useState(false)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const check = () => setScrolls(el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+    // Watching the image too catches the moment it loads and takes its real height.
+    const observer = new ResizeObserver(check)
+    observer.observe(el)
+    if (el.firstElementChild) observer.observe(el.firstElementChild)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    // -1 rather than no tabindex: if the box stops overflowing while it has focus (the window shrinks), it must stay
+    // focusable, or focus drops to <body> and the dialog's focus trap cannot bring it back.
+    <div ref={box} className="min-h-0 overflow-auto" tabIndex={scrolls ? 0 : -1} role={scrolls ? 'region' : undefined}
+      aria-label={scrolls ? 'Full render; scroll to explore' : undefined}>
+      <img src={src} alt={alt} className="mx-auto block h-auto max-w-full" />
+    </div>
+  )
+}
+
 function Zoomable({ src, full, alt, title, caption, width = 1600, height = 1000, className = '' }: {
   src: string; full?: string; alt: string; title: string; caption: string; width?: number; height?: number; className?: string
 }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button type="button" className={`tf-zoom ${className}`} aria-label={`Enlarge ${title}`}>
+        <button type="button" className={`tf-zoom ${className}`} aria-label={`Full view: ${title}`}>
           <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
           <span className="tf-enlarge"><Expand size={14} aria-hidden="true" />Full view</span>
         </button>
@@ -25,7 +50,7 @@ function Zoomable({ src, full, alt, title, caption, width = 1600, height = 1000,
       <DialogContent className="flex max-h-[94dvh] w-[calc(100vw-24px)] max-w-[1600px] flex-col gap-3 overflow-hidden rounded-xl border-[#2a2b2e] bg-[#111214] p-5 text-[#ecebe7] sm:p-7">
         <DialogTitle className="pr-9 text-lg font-medium">{title}</DialogTitle>
         <DialogDescription className="text-sm text-[#9d9c97]">{caption}</DialogDescription>
-        <div className="min-h-0 overflow-auto" tabIndex={0} aria-label="Full render; scroll to explore"><img src={full ?? src} alt={alt} className="mx-auto block h-auto max-w-full" /></div>
+        <FullRender src={full ?? src} alt={alt} />
       </DialogContent>
     </Dialog>
   )
@@ -53,7 +78,11 @@ function useRovingKeys<T extends string>(ids: readonly T[], current: T, set: (id
     if (next < 0) return
     event.preventDefault()
     set(ids[next])
-    refs.current[next]?.focus({ preventScroll: true })
+    // focus() alone would re-center the page; preventScroll plus a 'nearest' scroll moves only as far as needed and
+    // respects the page's scroll-padding, so the button never ends up under the sticky contents bar.
+    const button = refs.current[next]
+    button?.focus({ preventScroll: true })
+    button?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
   const tabIndex = (id: T) => (id === current ? 0 : -1)
   return { refs, onKeyDown, tabIndex }
@@ -177,10 +206,19 @@ export default function TrueFormCaseStudy() {
     const previousDescription = meta?.content
     document.title = `${trueForm.name} | Automotive visualization | Carlton Shi`
     if (meta) meta.content = trueForm.description
-    const section = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null
-    if (section) section.scrollIntoView({ behavior: 'instant' })
-    else window.scrollTo({ top: 0, behavior: 'instant' })
+    const hash = window.location.hash
+    const section = hash ? document.getElementById(hash.slice(1)) : null
+    let cancelled = false
+    if (section) {
+      section.scrollIntoView({ behavior: 'instant' })
+      // Barlow can arrive after this first scroll and reflow the text above, which left the section under the sticky
+      // contents bar on phones. Scroll again once the fonts are in (same pattern as the CGI case studies).
+      void document.fonts.ready.then(() => {
+        if (!cancelled && window.location.hash === hash) section.scrollIntoView({ behavior: 'instant' })
+      })
+    } else window.scrollTo({ top: 0, behavior: 'instant' })
     return () => {
+      cancelled = true
       document.title = previousTitle
       if (meta && previousDescription !== undefined) meta.content = previousDescription
     }

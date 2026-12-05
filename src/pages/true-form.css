@@ -45,8 +45,15 @@
 .tf-toc a { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; color: var(--tf-muted); transition: color 150ms, background 150ms; }
 .tf-toc a span { font-size: 10px; font-variant-numeric: tabular-nums; color: var(--tf-red); }
 .tf-toc a:hover { color: var(--tf-text); background: var(--tf-raise); }
+/* The sticky contents bar is about 66px tall. While this page is mounted, keep that strip clear for every
+   scroll-into-view (Tab focus, anchor jumps, find-in-page), and drop the site-wide section offset
+   (section[id] in index.css) so the two do not add up. Browsers without :has() keep the site-wide offset. */
+@supports selector(:has(a)) {
+  html:has(.tf-page) { scroll-padding-top: 76px; }
+  .tf-page section[id] { scroll-margin-top: 0; }
+}
 
-.tf-section { border-top: 1px solid var(--tf-line); padding-block: 32px 80px; scroll-margin-top: 76px; }
+.tf-section { border-top: 1px solid var(--tf-line); padding-block: 32px 80px; }
 .tf-heading { display: grid; grid-template-columns: 1.05fr 1fr; align-items: end; gap: 8%; margin-block: 24px 36px; }
 .tf-section h2, .tf-handoff h2 { max-width: 18ch; font-weight: 400; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
 
@@ -98,7 +105,8 @@
 
 /* 04 conditions */
 .tf-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 760px; margin-top: 22px; }
-.tf-thumbs button { padding: 4px; border-radius: 4px; border: 1px solid transparent; background: var(--tf-panel); text-align: left; transition: border-color 150ms; }
+/* Column flex keeps each thumbnail at the top of its button when another label wraps and the row grows. */
+.tf-thumbs button { display: flex; flex-direction: column; padding: 4px; border-radius: 4px; border: 1px solid transparent; background: var(--tf-panel); text-align: left; transition: border-color 150ms; }
 .tf-thumbs button[aria-pressed='true'] { border-color: var(--tf-text); }
 .tf-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; border-radius: 2px; }
 .tf-thumbs span { display: block; padding: 9px 4px 5px; font-size: 12px; color: var(--tf-muted); }
@@ -187,4 +195,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tf-page *, .tf-page *::before, .tf-page *::after { transition: none !important; scroll-behavior: auto !important; }
+  /* The page scrolls on <html>, which sits outside .tf-page. */
+  html:has(.tf-page) { scroll-behavior: auto; }
 }
