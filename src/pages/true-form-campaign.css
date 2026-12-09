@@ -1,0 +1,25 @@
+/* 01 Studio campaign (TrueFormCampaign.tsx). Uses the --tf-* tokens that true-form.css sets on .tf-page. */
+.tf-campaign { display: grid; gap: 40px; }
+.tf-campaign-plate { min-width: 0; margin: 0; }
+.tf-campaign-plate > img, .tf-campaign-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px; background: var(--tf-panel); }
+.tf-campaign-plate figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 12px; font-size: 13px; line-height: 1.65; color: var(--tf-muted); }
+.tf-campaign-plate figcaption strong { font-size: 15px; font-weight: 500; color: var(--tf-text); }
+.tf-campaign-lens { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--tf-red); }
+.tf-campaign-note { flex-basis: 100%; max-width: 72ch; }
+
+.tf-campaign-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 40px 24px; }
+.tf-campaign-pair .tf-zoom { aspect-ratio: 4 / 5; }
+.tf-campaign-pair .tf-zoom img { height: 100%; object-fit: cover; }
+
+.tf-campaign-statement { max-width: 22ch; padding-block: 28px 8px; font-size: clamp(28px, 3vw, 44px); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+
+.tf-campaign-video { position: relative; }
+.tf-campaign-toggle { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 3px; border: 1px solid var(--tf-line); background: #0d0e10d9; color: var(--tf-text); font-size: 12px; transition: border-color 150ms; }
+.tf-campaign-toggle:hover { border-color: var(--tf-muted); }
+
+@media (max-width: 700px) {
+  .tf-campaign { gap: 32px; }
+  .tf-campaign-pair { grid-template-columns: 1fr; gap: 32px; }
+  .tf-campaign-statement { padding-block: 12px 0; font-size: 28px; }
+  .tf-campaign-toggle { right: 8px; bottom: 8px; min-height: 36px; padding: 0 11px; }
+}

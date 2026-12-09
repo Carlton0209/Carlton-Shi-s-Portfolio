@@ -12,8 +12,8 @@ export const trueForm = {
   name: 'TRUE FORM',
   title: 'One body. Every light.',
   description:
-    'One vehicle asset carried from a keynote-style film to studio details, four lighting conditions, AI-generated locations and a real-time configurator. The geometry is rendered every time and never redrawn by a model, except in one labeled LoRA test that measures what happens when it is.',
-  cardDescription: 'Automotive film, studio details, four lighting conditions, AI-generated locations and a measured LoRA test, all from one locked 3D car.',
+    'One vehicle asset carried from a studio campaign and a keynote-style film to studio details, four lighting conditions, AI-generated locations and a real-time configurator. The geometry is rendered every time and never redrawn by a model, except in one labeled LoRA test that measures what happens when it is.',
+  cardDescription: 'Automotive studio campaign, film, four lighting conditions, AI-generated locations and a measured LoRA test, all from one locked 3D car.',
   alt: 'Ember red concept coupe in a dark studio, front three-quarter view with a glossy floor reflection.',
 }
 

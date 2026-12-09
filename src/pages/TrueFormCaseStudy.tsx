@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowUpRight, Box, Download, Expand } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '../components/ui/dialog'
@@ -7,6 +7,7 @@ import {
   type PipelineId, type PlateId,
 } from '../data/trueForm'
 import { cgiStudies } from '../data/cgiStudies'
+import Campaign from '../components/TrueFormCampaign'
 import LoraStudy from '../components/TrueFormLora'
 import { useRovingKeys } from '../hooks/useRovingKeys'
 import './true-form.css'
@@ -41,10 +42,14 @@ function FullRender({ src, alt }: { src: string; alt: string }) {
 function Zoomable({ src, full, alt, title, caption, width = 1600, height = 1000, className = '' }: {
   src: string; full?: string; alt: string; title: string; caption: string; width?: number; height?: number; className?: string
 }) {
+  // The aria-label names the button, which also makes the image inside it presentational, so its alt text would never be
+  // read. A hidden description inside the button carries the alt text instead (announced once, after the name).
+  const describedBy = useId()
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button type="button" className={`tf-zoom ${className}`} aria-label={`Full view: ${title}`}>
+        <button type="button" className={`tf-zoom ${className}`} aria-label={`Full view: ${title}`} aria-describedby={describedBy}>
+          <span id={describedBy} hidden>{alt}</span>
           <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
           <span className="tf-enlarge"><Expand size={14} aria-hidden="true" />Full view</span>
         </button>
@@ -227,22 +232,27 @@ export default function TrueFormCaseStudy() {
         <dl className="tf-meta">
           <div><dt>Discipline</dt><dd>Automotive visualization / look development</dd></div>
           <div><dt>Tools</dt><dd>Blender 5.2 / Cycles / Python<br />ComfyUI / FLUX.1 Fill and Kontext / LoRA training<br />three.js</dd></div>
-          <div><dt>Deliverables</dt><dd>13 s film / 4 details / 4 conditions / 6 finishes / pass stack / LoRA test / configurator</dd></div>
+          <div><dt>Deliverables</dt><dd>8-frame campaign / 8 s loop / 13 s film / 4 details / 4 conditions / 6 finishes / pass stack / LoRA test / configurator</dd></div>
           <div><dt>Project type</dt><dd>Independent / AI-assisted production</dd></div>
         </dl>
 
         <nav className="tf-toc" aria-label="On this page">
-          {[['film', 'Film'], ['product', 'Product'], ['hybrid', '3D + AI'], ['lora', 'LoRA test'], ['lookdev', 'Look dev'], ['finishes', 'Finishes'], ['configurator', 'Configurator']].map(([id, label], i) => (
+          {[['campaign', 'Campaign'], ['film', 'Film'], ['product', 'Product'], ['hybrid', '3D + AI'], ['lora', 'LoRA test'], ['lookdev', 'Look dev'], ['finishes', 'Finishes'], ['configurator', 'Configurator']].map(([id, label], i) => (
             <a key={id} href={`#${id}`}><span>0{i + 1}</span>{label}</a>
           ))}
         </nav>
 
-        <Section id="film" index="01" eyebrow="Cinematic film" title="A reveal in four shots."
+        <Section id="campaign" index="01" eyebrow="Studio campaign" title="A light plan for every frame."
+          intro="A launch-style still set in Liquid Silver. The details further down share one studio rig; here each frame is lit on its own, the way a shoot is: a strip that draws the profile, red gels behind the nose, one hard spot, rim light only. Cycles at 3840 × 2160 (the two portraits at 2400 × 3000) through AgX with the Medium High Contrast look, then graded only in Blender’s compositor with bloom and a soft vignette. The web copies add a faint grain so the dark gradients do not band.">
+          <Campaign Zoomable={Zoomable} />
+        </Section>
+
+        <Section id="film" index="02" eyebrow="Cinematic film" title="A reveal in four shots."
           intro="A 13-second keynote-style reveal at 2.39:1, rendered in Cycles. Each shot does one job: profile, signature, wheel, hero. The lights are animated, not just the camera.">
           <FilmPlayer />
         </Section>
 
-        <Section id="product" index="02" eyebrow="Photorealistic product visualization" title="Detail is the product."
+        <Section id="product" index="03" eyebrow="Photorealistic product visualization" title="Detail is the product."
           intro="Close-ups test what a wide shot can hide: the lamp, the wheel, the shoulder line, the tail. One studio rig is used throughout. Light linking keeps the key lights on the car and off the floor.">
           <div className="tf-details">
             {details.map(d => (
@@ -254,7 +264,7 @@ export default function TrueFormCaseStudy() {
           </div>
         </Section>
 
-        <Section id="hybrid" index="03" eyebrow="Hybrid 3D + AI workflow" title="The model paints the world, never the car."
+        <Section id="hybrid" index="04" eyebrow="Hybrid 3D + AI workflow" title="The model paints the world, never the car."
           intro="Generative fill is fast at locations and unreliable at product geometry. This pipeline keeps the two apart: Cycles renders the car and its contact shadow, FLUX.1 Fill paints the location around it, and the original car pixels go back on top.">
           <PipelineViewer />
           <div className="tf-proof">
@@ -280,17 +290,17 @@ export default function TrueFormCaseStudy() {
           </div>
         </Section>
 
-        <Section id="lora" index="04" eyebrow="LoRA training + evaluation" title="A LoRA learns the look. The geometry still comes from 3D."
+        <Section id="lora" index="05" eyebrow="LoRA training + evaluation" title="A LoRA learns the look. The geometry still comes from 3D."
           intro="The pipeline above keeps the model away from the car. This test lets it draw the car. A FLUX.1 LoRA was trained on 80 Cycles views of the coupe. The model then drew 12 poses the LoRA had never seen, with and without it, and every result was scored against the Blender silhouette.">
           <LoraStudy Zoomable={Zoomable} />
         </Section>
 
-        <Section id="lookdev" index="05" eyebrow="Environment & look development" title="Same car. Same camera. Four conditions."
+        <Section id="lookdev" index="06" eyebrow="Environment & look development" title="Same car. Same camera. Four conditions."
           intro="A procedural dry lakebed and a physical sky model. Only the light, the weather, the ground and the exposure change between frames. It shows how the paint, glass and silhouette behave from dawn to blue hour.">
           <ConditionViewer />
         </Section>
 
-        <Section id="finishes" index="06" eyebrow="Virtual material prototypes" title="Six finishes, one rig."
+        <Section id="finishes" index="07" eyebrow="Virtual material prototypes" title="Six finishes, one rig."
           intro="Four finishes are two-layer shaders: a metallic base with randomly tilted flakes under a smooth clear coat. Glacier White is a solid color under a clear coat, and Satin Graphite has neither flakes nor coat. Holding the camera and lights fixed makes them directly comparable.">
           <ul className="tf-finishes" aria-label="Paint finishes">
             {finishes.map(f => (
@@ -303,7 +313,7 @@ export default function TrueFormCaseStudy() {
           </ul>
         </Section>
 
-        <Section id="configurator" index="07" eyebrow="Real-time configurator" title="Choose it, then turn it."
+        <Section id="configurator" index="08" eyebrow="Real-time configurator" title="Choose it, then turn it."
           intro="The same vehicle in a WebGL viewer, exported as a 1.3 MB Draco glTF with plain physical materials. The interior pedals, steering, door trim, engine, axles and floor mats are left out. The six paints carry their base color, metalness, roughness and coat values from the Blender presets.">
           <ConfiguratorSlot />
         </Section>
@@ -314,7 +324,7 @@ export default function TrueFormCaseStudy() {
         </section>
 
         <div className="tf-scope">
-          <p><strong>Scope & authorship</strong>Independent study, not a client commission. The vehicle model is a third-party asset; this work covers materials, lighting, cameras, animation, render passes, the AI plate pipeline, the LoRA training and evaluation, and the web viewer. The Python build, composite, training and evaluation scripts were written with AI assistance. Every car pixel in the stills, film and composites is a Cycles render, and only the location backgrounds are AI-generated. The LoRA test is the exception: its generated cars are FLUX.1 output, labeled and shown with the Blender silhouette they are scored against. The configurator is a real-time WebGL render, and the review crops show model output (the desert crop is the rejected composite, with the rendered car on top).</p>
+          <p><strong>Scope & authorship</strong>Independent study, not a client commission. The vehicle model is a third-party asset; this work covers materials, lighting, cameras, animation, render passes, the AI plate pipeline, the LoRA training and evaluation, and the web viewer. The Python build, composite, training and evaluation scripts were written with AI assistance. Every car pixel in the stills, film and composites is a Cycles render (the campaign frames add only bloom and a vignette in Blender’s compositor, plus a faint grain in the web copies), and only the location backgrounds are AI-generated. The LoRA test is the exception: its generated cars are FLUX.1 output, labeled and shown with the Blender silhouette they are scored against. The configurator is a real-time WebGL render, and the review crops show model output (the desert crop is the rejected composite, with the rendered car on top).</p>
           <p><strong>Not claimed</strong>Original vehicle design or modeling. Unreal Engine execution. Photogrammetry or scanned assets. A production vehicle LoRA: this one was trained on renders of a third-party model, is not distributed, and falls under the FLUX.1 [dev] Non-Commercial License. The source mesh has surface limits, for example around the hood vent, and is not production CAD.</p>
           <p><strong>Model credit</strong>“Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">Original model</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Adapted: textures replaced with procedural shaders, steering emblem removed, windshield lowered 8 mm; the web model also drops the pedals, steering, door trim, floor mats, engine and axles. No affiliation or endorsement implied.</p>
         </div>
