@@ -8,8 +8,6 @@ import AiProductDesignPage from './pages/AiProductDesign'
 import ProductDesignPage from './pages/ProductDesign'
 import NotFound from './pages/NotFound'
 
-const OffHoursCaseStudy = lazy(() => import('./pages/OffHoursCaseStudy'))
-const DaymarkEmailCaseStudy = lazy(() => import('./pages/DaymarkEmailCaseStudy'))
 const VeliseCaseStudy = lazy(() => import('./pages/VeliseCaseStudy'))
 const CgiProductCaseStudy = lazy(() => import('./pages/CgiProductCaseStudy'))
 const TrueFormCaseStudy = lazy(() => import('./pages/TrueFormCaseStudy'))
@@ -52,14 +50,6 @@ export default function App() {
           }
         />
         <Route
-          path="/works/form-light"
-          element={
-            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#eeece6] text-[#242822]" role="status">Loading FORM / LIGHT…</main>}>
-              <CgiProductCaseStudy studyId="form-light" />
-            </Suspense>
-          }
-        />
-        <Route
           path="/works/true-form"
           element={
             <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#0d0e10] text-[#ecebe7]" role="status">Loading TRUE FORM…</main>}>
@@ -67,24 +57,8 @@ export default function App() {
             </Suspense>
           }
         />
-        <Route
-          path="/works/off-hours"
-          element={
-            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#f1eee5] text-[#142d26]" role="status">Loading OFF HOURS…</main>}>
-              <OffHoursCaseStudy />
-            </Suspense>
-          }
-        />
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/resume/ai-product" element={<AiProductResumePage />} />
-        <Route
-          path="/works/daymark-email"
-          element={
-            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#f5f0e7] text-[#1f2a44]" role="status">Loading DAYMARK…</main>}>
-              <DaymarkEmailCaseStudy />
-            </Suspense>
-          }
-        />
         <Route
           path="/works/velise"
           element={

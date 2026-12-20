@@ -26,7 +26,7 @@ const works = [
   },
   {
     title: 'Product Design',
-    label: 'Interface / System',
+    label: 'Modeling / CGI',
     icon: PanelsTopLeft,
     to: '/works/product-design',
   },

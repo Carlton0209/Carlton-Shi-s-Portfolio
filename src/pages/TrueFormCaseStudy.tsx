@@ -332,7 +332,7 @@ export default function TrueFormCaseStudy() {
 
       <footer className="tf-footer tf-container">
         <Link to="/works/product-design"><ArrowLeft size={16} aria-hidden="true" />All product work</Link>
-        <Link to={cgiStudies['form-light'].path}>Next / {cgiStudies['form-light'].name}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <Link to={cgiStudies.still.path}>Next / {cgiStudies.still.name}<ArrowUpRight size={17} aria-hidden="true" /></Link>
       </footer>
     </main>
   )

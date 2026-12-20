@@ -1,6 +1,6 @@
 import { withBase } from '../lib/asset'
 
-export type CgiStudyId = 'still' | 'form-light'
+export type CgiStudyId = 'still'
 
 export const cgiStudies = {
   still: {
@@ -25,29 +25,6 @@ export const cgiStudies = {
     ],
     scope: 'Independent fictional product. Static condensation is made from linked droplet meshes; the citrus is a stylized geometric approximation. No fluid simulation is included.',
     deliverables: 'Hero / Detail / Clay / Source scene',
-  },
-  'form-light': {
-    id: 'form-light',
-    path: '/works/form-light',
-    name: 'FORM / LIGHT',
-    category: 'Automotive / Look development',
-    title: 'Drawn by reflection.',
-    description: 'A concept vehicle explored through camera, material and studio lighting. Broad highlights describe the bodywork while a restrained graphite palette keeps the attention on form.',
-    cardDescription: 'An automotive study in graphite, glass and reflection, with two camera views and an inspectable 3D scene.',
-    tags: 'Automotive / Material development / Studio lighting',
-    alt: 'Graphite concept vehicle in a controlled studio render, with broad highlights tracing the bodywork.',
-    detailAlt: 'Alternate rear three-quarter studio view of the graphite concept vehicle.',
-    galleryTitle: 'One asset. Another perspective.',
-    galleryDescription: 'Compare two finished camera views and inspect the underlying vehicle geometry in a matching clay render.',
-    detailWidth: 1600,
-    detailHeight: 1000,
-    evidence: [
-      { title: 'Prepare the asset', text: 'A licensed concept-car model provides the geometry. This study focuses on scene preparation, new materials, camera placement and lighting.' },
-      { title: 'Read the bodywork', text: 'Large light sources shape the reflections across the paint. Separate materials distinguish body panels, glass, wheels and tires.' },
-      { title: 'Inspect the construction', text: 'The clay view uses the hero camera and neutral materials. The original scene and build script make the setup inspectable.' },
-    ],
-    scope: 'Independent studio lighting and look-development study using a third-party vehicle model. Vehicle geometry is credited below. The work does not include original vehicle modeling or photographic background integration.',
-    deliverables: 'Two camera views / Clay / Source scene',
   },
 } as const
 

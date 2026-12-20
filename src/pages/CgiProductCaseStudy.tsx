@@ -15,7 +15,7 @@ function ProductGallery({ studyId }: { studyId: CgiStudyId }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const views: { id: ViewId; label: string; caption: string }[] = [
     { id: 'hero', label: 'Hero', caption: 'Finished lighting & materials' },
-    { id: 'detail', label: studyId === 'still' ? 'Detail' : 'Alternate', caption: studyId === 'still' ? 'Aluminum, lacquer, lettering and modeled condensation' : 'Rear three-quarter camera with adjusted studio lighting' },
+    { id: 'detail', label: 'Detail', caption: 'Aluminum, lacquer, lettering and modeled condensation' },
     { id: 'clay', label: 'Clay', caption: 'Actual neutral-material render from the hero camera' },
   ]
   const current = views.find(item => item.id === view)!
@@ -64,7 +64,6 @@ function ProductGallery({ studyId }: { studyId: CgiStudyId }) {
 
 export default function CgiProductCaseStudy({ studyId }: { studyId: CgiStudyId }) {
   const study = cgiStudies[studyId]
-  const other = cgiStudies[studyId === 'still' ? 'form-light' : 'still']
 
   useEffect(() => {
     const previousTitle = document.title
@@ -133,10 +132,9 @@ export default function CgiProductCaseStudy({ studyId }: { studyId: CgiStudyId }
         </section>
         <div className="cgi-scope">
           <p><strong>Scope & authorship</strong>{study.scope} Scene-building scripts were developed with AI assistance; the images are rendered from 3D scenes in Blender.</p>
-          {studyId === 'form-light' && <p><strong>Model credit</strong>“Car Concept” — Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">Original model</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Adapted for this studio study. Source notes record the modifications.</p>}
         </div>
       </article>
-      <footer className="cgi-footer cgi-container"><Link to="/works/product-design"><ArrowLeft size={16} aria-hidden="true" />All product work</Link><Link to={other.path}>Next / {other.name}<ArrowUpRight size={17} aria-hidden="true" /></Link></footer>
+      <footer className="cgi-footer cgi-container"><Link to="/works/product-design"><ArrowLeft size={16} aria-hidden="true" />All product work</Link><Link to="/works/velise">Next / VELISE<ArrowUpRight size={17} aria-hidden="true" /></Link></footer>
     </main>
   )
 }
