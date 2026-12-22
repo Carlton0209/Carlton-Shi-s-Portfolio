@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { RenderRows, RenderViewer, type Render } from '../components/RenderGallery'
@@ -20,7 +20,7 @@ type Product = {
   facts: { label: string, value: string }[]
   rows: Render[][]
   credit?: boolean
-  // Modeled as parametric Sculta scripts; shares the closing note on how it was built.
+  // Modeled as parametric Sculta scripts; shares the note on how it was built, shown after the last of them.
   sculta?: boolean
 }
 
@@ -37,70 +37,6 @@ const scViews = (asset: string, name: string) => sc(`${asset}-views`, 1024, 1024
 const scRealtime = (asset: string, caption: string, alt: string) => sc(`${asset}-realtime`, 1200, 1200, caption, alt)
 
 const products: Product[] = [
-  {
-    id: 'automotive',
-    category: 'Automotive',
-    name: trueForm.name,
-    summary: 'A concept coupe lit like a launch campaign. Paint, glass, rubber and lamp materials are built as procedural shaders and read in close-up.',
-    href: trueFormPath,
-    facts: [
-      { label: 'Built here', value: 'Materials, lighting, cameras, film, real-time configurator' },
-      { label: 'Paint', value: 'Metallic 0.50 / roughness 0.34 / clear coat 1.0 / flake 0.13' },
-      { label: 'Geometry', value: 'Third-party model, adapted (credit below)' },
-    ],
-    rows: [
-      [tf('hero', 'Studio hero / Ember Red paint over a glossy floor', trueForm.alt)],
-      [
-        tf('detail-headlight', 'Headlamp signature / 100 mm, f/4, bumper height', 'Close-up of the red coupe’s headlamp and the reflections across the front fender.'),
-        tf('detail-wheel', 'Wheel and brake / machined rim face, dark inner barrel', 'Close-up of the multi-spoke wheel, brake and tire on the red coupe.'),
-      ],
-      [
-        tf('detail-flank', 'Body line / one strip light draws the shoulder', 'Side view of the coupe at sill height, a long highlight running along the door.'),
-        tf('detail-rear', 'Tail lamp / brake light bar lit, rim light on the deck', 'Rear deck of the coupe with the lit tail lamp bar.'),
-      ],
-    ],
-    credit: true,
-  },
-  {
-    id: 'beverage',
-    category: 'Beverage packaging',
-    name: still.name,
-    summary: 'A citrus soda can modeled down to the rolled rim, the pull tab and the condensation on the lacquer.',
-    href: still.path,
-    facts: [
-      { label: 'Modeled', value: 'Lathed can profile, rolled rim, pull tab, curved mesh lettering' },
-      { label: 'Surface', value: 'Separate lacquer, bare aluminum and water shaders; seeded droplet placement' },
-      { label: 'Light', value: 'Four area lights; clay pass from the hero camera' },
-    ],
-    rows: [
-      [{ src: cgiAsset('still', 'hero'), width: 1440, height: 900, caption: 'Hero / pale lime lacquer, cold aluminum', alt: still.alt }],
-      [
-        { src: cgiAsset('still', 'detail'), width: 1200, height: 1200, caption: 'Detail / lid, lettering and modeled condensation', alt: still.detailAlt },
-        { src: cgiAsset('still', 'clay'), width: 1440, height: 900, caption: 'Clay / the same geometry in a neutral material', alt: 'STILL clay render from the hero camera, showing the can, citrus and leaf geometry.' },
-      ],
-    ],
-  },
-  {
-    id: 'fragrance',
-    category: 'Fragrance & beauty',
-    name: 'VELISE',
-    summary: 'A 50 ml flacon, resin cap and foil-stamped carton, modeled to real dimensions so glass, resin and board behave as they would on set.',
-    href: '/works/velise',
-    facts: [
-      { label: 'Modeled', value: 'Flacon with 1.4 cm base and 0.45 cm walls; Ø 3.4 cm cap; 7.4 × 13.6 × 5 cm carton' },
-      { label: 'Glass', value: 'IOR 1.5, extra-flint tint, juice absorbing to amber over 4.2 cm' },
-      { label: 'Finish', value: 'Clear-coated fig resin, brushed gold collar, hot-foil deboss on soft-touch board' },
-    ],
-    rows: [
-      [vl('pack-1600', 'Pack shot / bottle and rigid carton on travertine', 'The VELISE bottle beside its fig carton with gold foil wordmark, on a travertine plinth.', 1600, 1067)],
-      [
-        vl('hero-1200', 'Beauty / amber juice, fig resin cap', 'VELISE eau de parfum: a heavy rectangular glass bottle of amber juice with a fig resin cap.'),
-        vl('macro-1200', 'Glass and cap / thick shoulder, gold collar', 'Close-up of the fig resin cap, gold collar and the thick glass shoulder of the bottle.'),
-        vl('carton-1200', 'Board / gold foil debossed into the carton', 'Raking-light close-up of the fig carton with the gold-foil VELISE wordmark debossed into the board.'),
-        vl('clay-1200', 'Clay / form and light only, same camera', 'Clay render of the VELISE bottle from the hero camera, showing form and light only.'),
-      ],
-    ],
-  },
   {
     id: 'horology',
     category: 'Horology',
@@ -172,10 +108,101 @@ const products: Product[] = [
       ],
     ],
   },
+  {
+    id: 'automotive',
+    category: 'Automotive',
+    name: trueForm.name,
+    summary: 'A concept coupe lit like a launch campaign. Paint, glass, rubber and lamp materials are built as procedural shaders and read in close-up.',
+    href: trueFormPath,
+    facts: [
+      { label: 'Built here', value: 'Materials, lighting, cameras, film, real-time configurator' },
+      { label: 'Paint', value: 'Metallic 0.50 / roughness 0.34 / clear coat 1.0 / flake 0.13' },
+      { label: 'Geometry', value: 'Third-party model, adapted (credit below)' },
+    ],
+    rows: [
+      [tf('hero', 'Studio hero / Ember Red paint over a glossy floor', trueForm.alt)],
+      [
+        tf('detail-headlight', 'Headlamp signature / 100 mm, f/4, bumper height', 'Close-up of the red coupe’s headlamp and the reflections across the front fender.'),
+        tf('detail-wheel', 'Wheel and brake / machined rim face, dark inner barrel', 'Close-up of the multi-spoke wheel, brake and tire on the red coupe.'),
+      ],
+      [
+        tf('detail-flank', 'Body line / one strip light draws the shoulder', 'Side view of the coupe at sill height, a long highlight running along the door.'),
+        tf('detail-rear', 'Tail lamp / brake light bar lit, rim light on the deck', 'Rear deck of the coupe with the lit tail lamp bar.'),
+      ],
+    ],
+    credit: true,
+  },
+  {
+    id: 'beverage',
+    category: 'Beverage packaging',
+    name: still.name,
+    summary: 'A citrus soda can modeled down to the rolled rim, the pull tab and the condensation on the lacquer.',
+    href: still.path,
+    facts: [
+      { label: 'Modeled', value: 'Lathed can profile, rolled rim, pull tab, curved mesh lettering' },
+      { label: 'Surface', value: 'Separate lacquer, bare aluminum and water shaders; seeded droplet placement' },
+      { label: 'Light', value: 'Four area lights; clay pass from the hero camera' },
+    ],
+    rows: [
+      [{ src: cgiAsset('still', 'hero'), width: 1440, height: 900, caption: 'Hero / pale lime lacquer, cold aluminum', alt: still.alt }],
+      [
+        { src: cgiAsset('still', 'detail'), width: 1200, height: 1200, caption: 'Detail / lid, lettering and modeled condensation', alt: still.detailAlt },
+        { src: cgiAsset('still', 'clay'), width: 1440, height: 900, caption: 'Clay / the same geometry in a neutral material', alt: 'STILL clay render from the hero camera, showing the can, citrus and leaf geometry.' },
+      ],
+    ],
+  },
+  {
+    id: 'fragrance',
+    category: 'Fragrance & beauty',
+    name: 'VELISE',
+    summary: 'A 50 ml flacon, resin cap and foil-stamped carton, modeled to real dimensions so glass, resin and board behave as they would on set.',
+    href: '/works/velise',
+    facts: [
+      { label: 'Modeled', value: 'Flacon with 1.4 cm base and 0.45 cm walls; Ø 3.4 cm cap; 7.4 × 13.6 × 5 cm carton' },
+      { label: 'Glass', value: 'IOR 1.5, extra-flint tint, juice absorbing to amber over 4.2 cm' },
+      { label: 'Finish', value: 'Clear-coated fig resin, brushed gold collar, hot-foil deboss on soft-touch board' },
+    ],
+    rows: [
+      [vl('pack-1600', 'Pack shot / bottle and rigid carton on travertine', 'The VELISE bottle beside its fig carton with gold foil wordmark, on a travertine plinth.', 1600, 1067)],
+      [
+        vl('hero-1200', 'Beauty / amber juice, fig resin cap', 'VELISE eau de parfum: a heavy rectangular glass bottle of amber juice with a fig resin cap.'),
+        vl('macro-1200', 'Glass and cap / thick shoulder, gold collar', 'Close-up of the fig resin cap, gold collar and the thick glass shoulder of the bottle.'),
+        vl('carton-1200', 'Board / gold foil debossed into the carton', 'Raking-light close-up of the fig carton with the gold-foil VELISE wordmark debossed into the board.'),
+        vl('clay-1200', 'Clay / form and light only, same camera', 'Clay render of the VELISE bottle from the hero camera, showing form and light only.'),
+      ],
+    ],
+  },
 ]
 
 const scultaNumbers = products.flatMap((product, index) => product.sculta ? [String(index + 1).padStart(2, '0')] : [])
 const scultaRange = `${scultaNumbers[0]}–${scultaNumbers[scultaNumbers.length - 1]}`
+const lastScultaIndex = products.map(product => Boolean(product.sculta)).lastIndexOf(true)
+
+// The note on how the Sculta props were built; the page shows it right after the last of them.
+function ScultaNote() {
+  return (
+    <aside aria-labelledby="sculta-note-title" className="mb-20 grid gap-6 border-t border-white/15 pt-8 sm:mb-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+      <div>
+        <p className="text-xs uppercase tracking-[0.14em] text-white/55">
+          <span className="tabular-nums">{scultaRange}</span> / How they were built
+        </p>
+        <h2 id="sculta-note-title" className="mt-3 text-2xl font-normal tracking-tight sm:text-4xl">Built as code, shipped as game files</h2>
+        <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-white/75">
+          These three props were modeled with AI assistance as parametric scripts in <a className="underline underline-offset-2 hover:text-white" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">Sculta</a>, a code-based modeler: change a parameter and the model regenerates. Every part is a closed, watertight solid, and moving parts were checked for clearance against their neighbors.
+        </p>
+        <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-white/75">
+          The film versions render in Blender Cycles. Each prop also ships as glTF game files with three LODs, baked PBR textures, animation clips and convex collision, checked in Godot 4.8.
+        </p>
+      </div>
+      <figure className="min-w-0">
+        <video src={scultaVideo('godot-preview')} poster={scultaImage('godot-preview-poster')} width={960} height={540}
+          controls muted loop playsInline preload="metadata" aria-label="Screen recording of Godot 4.8 playing the animation clips of the valve, lantern and movement game files."
+          className="block h-auto w-full rounded-xl bg-[#171717]" />
+        <figcaption className="mt-2 text-xs leading-snug text-white/60 sm:text-[13px]">Godot 4.8 / the three game files playing their clips in engine</figcaption>
+      </figure>
+    </aside>
+  )
+}
 
 // Stays set after the viewer closes, so the dialog keeps its image while it animates out.
 type Selection = { product: number, index: number, open: boolean }
@@ -226,63 +253,43 @@ export default function ProductDesignPage() {
         </header>
 
         {products.map((product, productIndex) => (
-          <section key={product.id} id={product.id} aria-labelledby={`${product.id}-title`} className="mb-20 scroll-mt-6 sm:mb-28">
-            <div className="mb-6 grid gap-5 lg:mb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
-              <div>
-                <p className="text-xs uppercase tracking-[0.14em] text-white/55">
-                  <span className="tabular-nums">{String(productIndex + 1).padStart(2, '0')}</span> / <span>{product.category}</span>
-                </p>
-                <h2 id={`${product.id}-title`} className="mt-3 text-3xl font-normal tracking-tight sm:text-5xl">{product.name}</h2>
-                <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-white/75">{product.summary}</p>
-                {product.href && (
-                  <Link to={product.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white/75" aria-label={`Open the full ${product.name} case study`}>
-                    Full case study <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                )}
+          <Fragment key={product.id}>
+            <section id={product.id} aria-labelledby={`${product.id}-title`} className="mb-20 scroll-mt-6 sm:mb-28">
+              <div className="mb-6 grid gap-5 lg:mb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.14em] text-white/55">
+                    <span className="tabular-nums">{String(productIndex + 1).padStart(2, '0')}</span> / <span>{product.category}</span>
+                  </p>
+                  <h2 id={`${product.id}-title`} className="mt-3 text-3xl font-normal tracking-tight sm:text-5xl">{product.name}</h2>
+                  <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-white/75">{product.summary}</p>
+                  {product.href && (
+                    <Link to={product.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white/75" aria-label={`Open the full ${product.name} case study`}>
+                      Full case study <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+                <dl className="grid content-end gap-x-6 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                  {product.facts.map(fact => (
+                    <div key={fact.label} className="border-t border-white/15 pt-3">
+                      <dt className="text-xs text-white/55">{fact.label}</dt>
+                      <dd className="mt-1 leading-snug text-white/85">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <dl className="grid content-end gap-x-6 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-                {product.facts.map(fact => (
-                  <div key={fact.label} className="border-t border-white/15 pt-3">
-                    <dt className="text-xs text-white/55">{fact.label}</dt>
-                    <dd className="mt-1 leading-snug text-white/85">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
 
-            <RenderRows rows={product.rows} label={product.name} eager={productIndex === 0} reducedMotion={reducedMotion}
-              onSelect={index => setSelected({ product: productIndex, index, open: true })} />
+              <RenderRows rows={product.rows} label={product.name} eager={productIndex === 0} reducedMotion={reducedMotion}
+                onSelect={index => setSelected({ product: productIndex, index, open: true })} />
 
-            {product.credit && (
-              <p className="mt-5 max-w-[80ch] text-xs leading-relaxed text-white/55">
-                Vehicle geometry: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets (<a className="underline underline-offset-2 hover:text-white" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">original model</a>, <a className="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Textures replaced with procedural shaders; the vehicle design and base mesh are not claimed.
-              </p>
-            )}
-          </section>
+              {product.credit && (
+                <p className="mt-5 max-w-[80ch] text-xs leading-relaxed text-white/55">
+                  Vehicle geometry: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets (<a className="underline underline-offset-2 hover:text-white" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">original model</a>, <a className="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Textures replaced with procedural shaders; the vehicle design and base mesh are not claimed.
+                </p>
+              )}
+            </section>
+            {productIndex === lastScultaIndex && <ScultaNote />}
+          </Fragment>
         ))}
-
-        {scultaNumbers.length > 0 && (
-          <aside aria-labelledby="sculta-note-title" className="mb-20 grid gap-6 border-t border-white/15 pt-8 sm:mb-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-white/55">
-                <span className="tabular-nums">{scultaRange}</span> / How they were built
-              </p>
-              <h2 id="sculta-note-title" className="mt-3 text-2xl font-normal tracking-tight sm:text-4xl">Built as code, shipped as game files</h2>
-              <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-white/75">
-                These three props were modeled with AI assistance as parametric scripts in <a className="underline underline-offset-2 hover:text-white" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">Sculta</a>, a code-based modeler: change a parameter and the model regenerates. Every part is a closed, watertight solid, and moving parts were checked for clearance against their neighbors.
-              </p>
-              <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-white/75">
-                The film versions render in Blender Cycles. Each prop also ships as glTF game files with three LODs, baked PBR textures, animation clips and convex collision, checked in Godot 4.8.
-              </p>
-            </div>
-            <figure className="min-w-0">
-              <video src={scultaVideo('godot-preview')} poster={scultaImage('godot-preview-poster')} width={960} height={540}
-                controls muted loop playsInline preload="metadata" aria-label="Screen recording of Godot 4.8 playing the animation clips of the valve, lantern and movement game files."
-                className="block h-auto w-full rounded-xl bg-[#171717]" />
-              <figcaption className="mt-2 text-xs leading-snug text-white/60 sm:text-[13px]">Godot 4.8 / the three game files playing their clips in engine</figcaption>
-            </figure>
-          </aside>
-        )}
 
         <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/70">
           <p>Software and AI product work has its own page.</p>

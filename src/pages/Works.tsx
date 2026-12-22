@@ -13,6 +13,12 @@ const backgroundVideoUrl =
 
 const works = [
   {
+    title: 'VFX Assets',
+    label: 'Assets / Reel',
+    icon: Box,
+    to: '/works/vfx-assets',
+  },
+  {
     title: 'AIGC Works',
     label: 'Images / Videos',
     icon: Sparkles,
@@ -29,12 +35,6 @@ const works = [
     label: 'Modeling / CGI',
     icon: PanelsTopLeft,
     to: '/works/product-design',
-  },
-  {
-    title: 'VFX Assets',
-    label: 'Assets / Reel',
-    icon: Box,
-    to: '/works/vfx-assets',
   },
   {
     title: 'AI Visual Design',
@@ -294,7 +294,7 @@ export function WorksPage() {
         <div className="mx-auto mb-8 w-full max-w-6xl md:mb-12">
           <h1 data-works-title className="text-4xl font-normal leading-[1.02] tracking-[-0.025em] md:text-6xl">Selected work</h1>
           <p data-works-intro className="mt-4 max-w-2xl text-sm leading-[1.6] text-white/62 md:text-[17px]">
-            Explore generative images and video, film and 3D, product design, VFX assets, and AI art direction.
+            Explore VFX assets, generative images and video, film and 3D, product design, and AI art direction.
           </p>
         </div>
 
