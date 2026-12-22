@@ -11,6 +11,7 @@ import NotFound from './pages/NotFound'
 const VeliseCaseStudy = lazy(() => import('./pages/VeliseCaseStudy'))
 const CgiProductCaseStudy = lazy(() => import('./pages/CgiProductCaseStudy'))
 const TrueFormCaseStudy = lazy(() => import('./pages/TrueFormCaseStudy'))
+const VfxAssetsPage = lazy(() => import('./pages/VfxAssets'))
 
 const AiVisualDesignPage = lazy(() => import('./pages/AiVisualDesign'))
 const ExhibitionPage = lazy(() => import('./pages/VisualExhibition'))
@@ -25,6 +26,14 @@ export default function App() {
         <Route path="/works/aigc" element={<AigcExhibitionPage />} />
         <Route path="/works/ai-product" element={<AiProductDesignPage />} />
         <Route path="/works/product-design" element={<ProductDesignPage />} />
+        <Route
+          path="/works/vfx-assets"
+          element={
+            <Suspense fallback={<main className="grid min-h-dvh place-items-center bg-[#0b0b0b] text-white" role="status">Loading VFX Assets…</main>}>
+              <VfxAssetsPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/works/ai-visual-design"
           element={

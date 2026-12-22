@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, ChevronDown, Expand, Film, Palette, PanelsTopLeft, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Box, ChevronDown, Expand, Film, Palette, PanelsTopLeft, Sparkles, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { withBase } from '../lib/asset'
 import { CLEAR_ENTRANCE, MOTION_OK, SplitText, gsap, useGSAP } from '../lib/gsap'
@@ -29,6 +29,12 @@ const works = [
     label: 'Modeling / CGI',
     icon: PanelsTopLeft,
     to: '/works/product-design',
+  },
+  {
+    title: 'VFX Assets',
+    label: 'Assets / Reel',
+    icon: Box,
+    to: '/works/vfx-assets',
   },
   {
     title: 'AI Visual Design',
@@ -288,13 +294,16 @@ export function WorksPage() {
         <div className="mx-auto mb-8 w-full max-w-6xl md:mb-12">
           <h1 data-works-title className="text-4xl font-normal leading-[1.02] tracking-[-0.025em] md:text-6xl">Selected work</h1>
           <p data-works-intro className="mt-4 max-w-2xl text-sm leading-[1.6] text-white/62 md:text-[17px]">
-            Explore generative images and video, film and 3D, product design, and AI art direction.
+            Explore generative images and video, film and 3D, product design, VFX assets, and AI art direction.
           </p>
         </div>
 
-        <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {works.map(work => {
+        <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-4 sm:grid-cols-2 xl:grid-cols-6">
+          {works.map((work, index) => {
             const Icon = work.icon
+            // Five cards: on wide screens three across the top and two wider ones below, so every title stays on one
+            // line; on two columns the odd last card spans both.
+            const span = `${index < 3 ? 'xl:col-span-2' : 'xl:col-span-3'} ${index === works.length - 1 && works.length % 2 === 1 ? 'sm:col-span-2' : ''}`
             const cardContent = (
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <div>
@@ -320,7 +329,7 @@ export function WorksPage() {
             )
 
             const className =
-              'works-glass-card group block min-h-[220px] min-w-0 rounded-[24px] p-5 md:rounded-[28px] md:p-6 xl:min-h-[320px]'
+              `works-glass-card group block min-h-[220px] min-w-0 rounded-[24px] p-5 md:rounded-[28px] md:p-6 xl:min-h-[240px] ${span}`
 
             return work.href ? (
               <a

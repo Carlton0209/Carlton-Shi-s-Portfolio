@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import { RenderRows, RenderViewer, type Render } from '../components/RenderGallery'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { cgiAsset, cgiStudies } from '../data/cgiStudies'
 import { tfImage, trueForm, trueFormPath } from '../data/trueForm'
 import { veliseAsset } from '../data/velise'
@@ -9,16 +10,6 @@ import { withBase } from '../lib/asset'
 
 // Physical products only, grouped by what they are. Each product shows its most detailed renders;
 // the full case study, where there is one, holds the process, films and source files.
-
-type Render = {
-  src: string
-  width: number
-  height: number
-  caption: string
-  alt: string
-  // A looping clip; src is its poster.
-  video?: string
-}
 
 type Product = {
   id: string
@@ -44,19 +35,6 @@ const scClip = (file: string, caption: string, alt: string): Render => ({ src: s
 const scHero = (asset: string, caption: string, alt: string) => sc(`${asset}-hero`, 2560, 1072, caption, alt)
 const scViews = (asset: string, name: string) => sc(`${asset}-views`, 1024, 1024, 'Model / front, side, top and isometric views in Sculta', `Four views of the ${name} model: front, right side, top and isometric.`)
 const scRealtime = (asset: string, caption: string, alt: string) => sc(`${asset}-realtime`, 1200, 1200, caption, alt)
-
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(reducedMotionQuery).matches)
-  useEffect(() => {
-    const query = window.matchMedia(reducedMotionQuery)
-    const update = () => setReduced(query.matches)
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  return reduced
-}
 
 const products: Product[] = [
   {
@@ -199,7 +177,8 @@ const products: Product[] = [
 const scultaNumbers = products.flatMap((product, index) => product.sculta ? [String(index + 1).padStart(2, '0')] : [])
 const scultaRange = `${scultaNumbers[0]}–${scultaNumbers[scultaNumbers.length - 1]}`
 
-type Selection = { product: number, index: number }
+// Stays set after the viewer closes, so the dialog keeps its image while it animates out.
+type Selection = { product: number, index: number, open: boolean }
 
 const flatRenders = (product: Product) => product.rows.flat()
 
@@ -213,22 +192,10 @@ export default function ProductDesignPage() {
     return () => { document.title = previousTitle }
   }, [])
 
-  const step = useCallback((delta: number) => {
-    setSelected(current => {
-      if (!current) return current
-      const count = flatRenders(products[current.product]).length
-      return { ...current, index: (current.index + delta + count) % count }
-    })
-  }, [])
-
-  function handleViewerKeys(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === 'ArrowRight') { event.preventDefault(); step(1) }
-    else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1) }
-  }
-
   const viewerProduct = selected ? products[selected.product] : null
-  const viewerRenders = viewerProduct ? flatRenders(viewerProduct) : []
-  const viewerRender = selected ? viewerRenders[selected.index] : null
+  const viewer = viewerProduct && selected
+    ? { title: `${viewerProduct.name} / ${viewerProduct.category}`, renders: flatRenders(viewerProduct), index: selected.index }
+    : null
 
   return (
     <main className="min-h-dvh bg-[#0b0b0b] px-4 pb-20 text-white sm:px-8 lg:px-12">
@@ -258,79 +225,41 @@ export default function ProductDesignPage() {
           </nav>
         </header>
 
-        {products.map((product, productIndex) => {
-          let renderIndex = 0
-          return (
-            <section key={product.id} id={product.id} aria-labelledby={`${product.id}-title`} className="mb-20 scroll-mt-6 sm:mb-28">
-              <div className="mb-6 grid gap-5 lg:mb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.14em] text-white/55">
-                    <span className="tabular-nums">{String(productIndex + 1).padStart(2, '0')}</span> / <span>{product.category}</span>
-                  </p>
-                  <h2 id={`${product.id}-title`} className="mt-3 text-3xl font-normal tracking-tight sm:text-5xl">{product.name}</h2>
-                  <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-white/75">{product.summary}</p>
-                  {product.href && (
-                    <Link to={product.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white/75" aria-label={`Open the full ${product.name} case study`}>
-                      Full case study <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-                <dl className="grid content-end gap-x-6 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-                  {product.facts.map(fact => (
-                    <div key={fact.label} className="border-t border-white/15 pt-3">
-                      <dt className="text-xs text-white/55">{fact.label}</dt>
-                      <dd className="mt-1 leading-snug text-white/85">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <div className="grid gap-3 sm:gap-4">
-                {product.rows.map((row, rowIndex) => {
-                  // Column widths in proportion to each render's aspect ratio give every image in a row the same height, uncropped.
-                  const cols = row.map(render => `${(render.width / render.height).toFixed(4)}fr`).join(' ')
-                  const mobileCols = row.length > 2 ? 'grid-cols-2' : 'grid-cols-1'
-                  return (
-                    <div key={rowIndex} className={`grid gap-3 sm:gap-4 ${mobileCols} sm:[grid-template-columns:var(--cols)]`} style={{ '--cols': cols } as CSSProperties}>
-                      {row.map(render => {
-                        const index = renderIndex++
-                        const eager = productIndex === 0 && rowIndex === 0
-                        return (
-                          <figure key={render.src} className="min-w-0">
-                            <button type="button" onClick={() => setSelected({ product: productIndex, index })}
-                              className="group relative block w-full overflow-hidden rounded-xl bg-[#171717] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                              aria-label={`Open full view: ${product.name}, ${render.caption}`}>
-                              {render.video ? (
-                                // The button's label names the clip; the video itself is decoration here.
-                                <video src={render.video} poster={render.src} width={render.width} height={render.height}
-                                  autoPlay={!reducedMotion} muted loop playsInline preload={reducedMotion ? 'none' : 'metadata'} aria-hidden="true"
-                                  className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-                              ) : (
-                                <img src={render.src} alt={render.alt} width={render.width} height={render.height}
-                                  loading={eager ? 'eager' : 'lazy'} decoding="async"
-                                  className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-                              )}
-                              <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                                <Expand size={13} aria-hidden="true" /> Full view
-                              </span>
-                            </button>
-                            <figcaption className="mt-2 text-xs leading-snug text-white/60 sm:text-[13px]">{render.caption}</figcaption>
-                          </figure>
-                        )
-                      })}
-                    </div>
-                  )
-                })}
-              </div>
-
-              {product.credit && (
-                <p className="mt-5 max-w-[80ch] text-xs leading-relaxed text-white/55">
-                  Vehicle geometry: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets (<a className="underline underline-offset-2 hover:text-white" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">original model</a>, <a className="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Textures replaced with procedural shaders; the vehicle design and base mesh are not claimed.
+        {products.map((product, productIndex) => (
+          <section key={product.id} id={product.id} aria-labelledby={`${product.id}-title`} className="mb-20 scroll-mt-6 sm:mb-28">
+            <div className="mb-6 grid gap-5 lg:mb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+              <div>
+                <p className="text-xs uppercase tracking-[0.14em] text-white/55">
+                  <span className="tabular-nums">{String(productIndex + 1).padStart(2, '0')}</span> / <span>{product.category}</span>
                 </p>
-              )}
-            </section>
-          )
-        })}
+                <h2 id={`${product.id}-title`} className="mt-3 text-3xl font-normal tracking-tight sm:text-5xl">{product.name}</h2>
+                <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-white/75">{product.summary}</p>
+                {product.href && (
+                  <Link to={product.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white/75" aria-label={`Open the full ${product.name} case study`}>
+                    Full case study <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+              <dl className="grid content-end gap-x-6 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                {product.facts.map(fact => (
+                  <div key={fact.label} className="border-t border-white/15 pt-3">
+                    <dt className="text-xs text-white/55">{fact.label}</dt>
+                    <dd className="mt-1 leading-snug text-white/85">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <RenderRows rows={product.rows} label={product.name} eager={productIndex === 0} reducedMotion={reducedMotion}
+              onSelect={index => setSelected({ product: productIndex, index, open: true })} />
+
+            {product.credit && (
+              <p className="mt-5 max-w-[80ch] text-xs leading-relaxed text-white/55">
+                Vehicle geometry: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, via Khronos glTF Sample Assets (<a className="underline underline-offset-2 hover:text-white" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">original model</a>, <a className="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Textures replaced with procedural shaders; the vehicle design and base mesh are not claimed.
+              </p>
+            )}
+          </section>
+        ))}
 
         {scultaNumbers.length > 0 && (
           <aside aria-labelledby="sculta-note-title" className="mb-20 grid gap-6 border-t border-white/15 pt-8 sm:mb-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
@@ -363,36 +292,9 @@ export default function ProductDesignPage() {
         </footer>
       </div>
 
-      <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null) }}>
-        <DialogContent onKeyDown={handleViewerKeys}
-          className="flex max-h-[94dvh] w-[calc(100vw-24px)] max-w-[1500px] flex-col gap-3 overflow-hidden rounded-xl border-white/15 bg-[#111] p-4 text-white sm:p-6 [&>button]:text-white">
-          {viewerProduct && viewerRender && selected && (
-            <>
-              <DialogTitle className="pr-9 text-base font-medium sm:text-lg">{viewerProduct.name} / {viewerProduct.category}</DialogTitle>
-              <DialogDescription className="text-sm text-white/65">{viewerRender.caption}</DialogDescription>
-              <div className="flex min-h-0 flex-1 items-center justify-center">
-                {viewerRender.video ? (
-                  <video key={viewerRender.video} src={viewerRender.video} poster={viewerRender.src} width={viewerRender.width} height={viewerRender.height}
-                    controls autoPlay={!reducedMotion} muted loop playsInline aria-label={viewerRender.alt}
-                    className="block h-auto max-h-[calc(94dvh-11rem)] w-auto max-w-full rounded-[6px] object-contain" />
-                ) : (
-                  <img src={viewerRender.src} alt={viewerRender.alt} width={viewerRender.width} height={viewerRender.height}
-                    className="block h-auto max-h-[calc(94dvh-11rem)] w-auto max-w-full rounded-[6px] object-contain" />
-                )}
-              </div>
-              <div className="flex items-center justify-between gap-3 text-sm text-white/70">
-                <button type="button" onClick={() => step(-1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/25 px-3.5 hover:border-white/70 hover:text-white">
-                  <ChevronLeft size={16} aria-hidden="true" /> Previous
-                </button>
-                <span className="tabular-nums" aria-live="polite">{selected.index + 1} / {viewerRenders.length}</span>
-                <button type="button" onClick={() => step(1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/25 px-3.5 hover:border-white/70 hover:text-white">
-                  Next <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <RenderViewer open={selected?.open ?? false} selection={viewer} reducedMotion={reducedMotion}
+        onClose={() => setSelected(current => current && { ...current, open: false })}
+        onIndexChange={index => setSelected(current => current && { ...current, index })} />
     </main>
   )
 }
